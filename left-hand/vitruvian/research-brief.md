@@ -91,10 +91,10 @@ Each is a starting point, not a design. Right Hand chooses, Heart judges taste, 
 4. **Cyborg Overlay.** The organic body (Head, Heart, Hands, Feet) is one layer; Tech is drawn as a second, geometric layer over it, a circuit-like exoskeleton along the spine and limbs that connects every part. New parts grow in the organic layer; the tech layer reaches to meet them. *Strongest link to the new cyborg part.*
 5. **Microcosm.** Zoom out and you see the whole man; zoom into any part and that part's cluster is itself a small Vitruvian figure with its own circle and square. *Strongest link to "the whole repeats in the part".*
 
-## 5. Open questions for JA
-1. Is the anatomy map right, especially Tech as the spine/nervous system and Heart at the navel? [FILL]
-2. Should the Left/Right gap be shown as a visible empty space, or kept silent? [FILL]
-3. Is the man drawn, implied, or both? [FILL]
+## 5. Decisions from JA (2 Dec 2026)
+1. **Anatomy map: confirmed.** Head = BOSS, Heart at the navel centre, Right and Left Hands as arms, Feet on the base line, Tech as spine and nervous system.
+2. **The Left/Right gap is a visible empty space.** Designed as a shaped void between the hands, not hidden.
+3. **The man is both drawn and implied.** A drawn figure (outline or construction lines) and a point cloud whose density also implies him.
 
 ---
 
