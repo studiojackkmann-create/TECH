@@ -96,7 +96,7 @@ BLOCKED ON: <access, hardware, a decision, or "nothing">
 
 | Wanted | Works today? | Why not | Fix |
 |---|---|---|---|
-| Push the body files to a private GitHub repo | No | JA's GitHub isn't linked to Claude yet | JA connects GitHub (link in the thread), then I create `body-network` and push |
+| Push the body files to a private GitHub repo | **Yes** (2026-12-02) | | Repo: github.com/studiojackkmann-create/tech (private). Re-sync when parts change |
 | Auto-update the network when a file is added | Not yet | Nothing built | Build step: generate the graph from the folder tree, re-run on change (GitHub Action or scheduled task) |
 | Hands-on electronics | No | I can't touch hardware | I write code, wiring diagrams and parts lists; JA builds and reports back |
 
