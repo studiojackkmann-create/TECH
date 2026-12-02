@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why motion posters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Acumen motion brand voice v3, governed by the architecture rules.
+   IDEA: three posters, three partis, one message: the three problems motion design solves.
+   PICTURE: A corridor with three rooms; B three drawn proofs; C a box with three subtractions.
+   COLOUR and TYPE: paper, ink, graphite, one orange-red signal. Inter statements, IBM Plex Mono labels.
+   LAYOUT: each poster beside the principles it was built on. */
+:root{color-scheme:light dark;--paper:light-dark(#F2F1EC,#111111);--ink:light-dark(#111111,#F2F1EC);--graphite:light-dark(#8A8A87,#7A7A77);--stone:light-dark(#D9D9D6,#1C1C1B);--signal:#E8472B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,14px) 0}
+header h1{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px);display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.poster{background:var(--paper);aspect-ratio:1000/1414;width:100%;overflow:hidden}
+.poster svg{display:block;width:100%;height:100%}
+.t{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em}
+.m{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.16em}
+.i{fill:var(--ink)}.p{fill:var(--paper)}.g{fill:var(--graphite)}.s{fill:var(--signal)}
+.hl{stroke:var(--ink);stroke-width:1.5;fill:none}.hg{stroke:var(--graphite);stroke-width:1;fill:none}
+.notes h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:500;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.notes .parti{font:500 13px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;margin:0 0 14px}
+.notes p{margin:0 0 14px;max-width:60ch}
+.notes ul{list-style:none;padding:0;margin:0}.notes li{margin:0 0 10px;padding-left:0}
+.notes b{font:500 13px/1.4 "IBM Plex Mono",monospace;display:block}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header>
+<h1>Why motion: three posters, three partis</h1>
+<p>Same message on each, the three problems motion design solves. Each poster starts from a different parti, and the principles it rests on are listed beside it. Pick one to take forward, or tell me what to steal from each.</p>
+</header>
+
+<section class="wrap"><div class="poster" role="img" aria-label="Poster A: Motion department. A vertical white corridor runs down through a black mass, with three white square rooms off it, one for each problem."><svg id="A" viewBox="0 0 1000 1414"></svg></div>
+<div class="notes"><h2>A. Three rooms off one corridor</h2><p class="parti">PARTI: A CORRIDOR TO MOVE THROUGH, THREE ROOMS TO DWELL IN</p>
+<p>You walk down the corridor and stop in each room for one problem. The last room is the arrival, so it holds the signal.</p>
+<ul>
+<li><b>MOVE AND DWELL · S2</b>The long corridor is negative space for moving through. The enclosed square rooms are positive space for dwelling, so the messages sit there.</li>
+<li><b>ARRIVAL · S1</b>You enter from the title, squeeze into the corridor, pass two rooms and end in the third. Memory is last because it's what the viewer leaves with.</li>
+<li><b>SHAPE DYNAMICS · F1</b>The corridor is a long rectangle, so it pulls you down. The rooms are squares, so they stop you.</li>
+<li><b>SHAPERS OF SPACE · S3</b>The ink isn't an object. It's the walls, and its only job is to shape the corridor and rooms.</li>
+<li><b>JUSTIFIED TWICE · M5</b>Each doorway is the route and the connector between problem and title.</li>
+</ul></div></section>
+
+<section class="wrap"><div class="poster" role="img" aria-label="Poster B: Motion department, with three hand-drafted diagrams: a tangle that resolves into one clear circle, a talk line that sags while a motion line keeps rising, and a solid square labelled seen beside a fading dotted square labelled heard."><svg id="B" viewBox="0 0 1000 1414"></svg></div>
+<div class="notes"><h2>B. Three proofs</h2><p class="parti">PARTI: THE POSTER DRAWS ITS OWN ARGUMENT</p>
+<p>Each problem gets a small architectural diagram that proves it visually, so the poster does what it claims motion does. It's like the book's sketch on one side and statement on the other.</p>
+<ul>
+<li><b>BEGIN WITH AN IDEA · M1</b>The idea is that showing beats telling, so every claim is shown as well as written.</li>
+<li><b>JUSTIFIED TWICE · M5</b>Each diagram illustrates its problem and is also the evidence for it.</li>
+<li><b>MAKE IT REALLY THERE · F2</b>"Seen" is a solid ink square and "heard" is a dotted outline that breaks up. The talk line really sags, which the lettering rule says looks tired.</li>
+<li><b>SPECIFIC · M4</b>These are concrete pictures of attention and memory, not generic icons.</li>
+<li><b>LESS IS MORE · F3</b>There are three drawings and three sentences. Labels are only used where a drawing needs a name.</li>
+</ul></div></section>
+
+<section class="wrap"><div class="poster" role="img" aria-label="Poster C: Motion department above a large black square with three shapes cut out of it: a circle, a long bar running off the right edge, and a square notch from the bottom corner, each holding one problem."><svg id="C" viewBox="0 0 1000 1414"></svg></div>
+<div class="notes"><h2>C. Box subtracted</h2><p class="parti">PARTI: ONE SOLID BOX, THREE SUBTRACTIONS</p>
+<p>The square is the static thing we start with: the dense point, the dry topic, the thing you'd forget. Motion design cuts into it, and each cut is shaped by the problem it solves.</p>
+<ul>
+<li><b>PARTI · M2</b>"Box subtracted" is one of the book's own named partis, used straight.</li>
+<li><b>SHAPE DYNAMICS · F1</b>Visual gets a circle, the focal shape that everything points to. Interest gets a long bar that runs out of the box and off the page, because it keeps you moving. Memory gets a square notch, the shape that stays put.</li>
+<li><b>FIGURE AND GROUND · S4</b>The messages live in the ground (the cut-outs), not the figure. The ink is just what's left.</li>
+<li><b>IMPLIED · S5</b>The bar never ends on the page. Its exit is implied.</li>
+<li><b>GUIDEPOST · M3</b>Even the title sits outside the box, so the system stays pure.</li>
+</ul></div></section>
+
+<script>
+{
+const P=[
+ {h:['People are','visual.'],m:'COMPLEX POINTS, DRAWN'},
+ {h:['Attention','fades.'],m:'MOTION HOLDS IT'},
+ {h:['We remember','what we see.'],m:'NOT WHAT WE HEAR'}];
+const tx=(x,y,lines,size,cls,lh=1.04,anchor='start')=>`<text class="t ${cls}" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}">${lines.map((l,i)=>`<tspan x="${x}" dy="${i?size*lh:0}">${l}</tspan>`).join('')}</text>`;
+const mono=(x,y,s,cls='i',a='start')=>`<text class="m ${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+
+/* A: corridor and rooms */
+{let s='';
+ s+=mono(64,84,'ACUMEN')+mono(936,84,'PARTI A',`g`,'end');
+ s+=tx(64,214,['Motion','department'],128,'i',0.98);
+ const top=420,bot=1310,cx0=452,cx1=532;
+ // ink mass with corridor and rooms subtracted (evenodd)
+ const rooms=[[140,470,'L'],[564,750,'R'],[140,1010,'L']], RS=280, wall=32;
+ let d=`M64 ${top} H${cx0} V${bot} H64 Z M${cx1} ${top} H936 V${bot} H${cx1} Z`;
+ rooms.forEach(([x,y,side])=>{d+=` M${x} ${y} h${RS} v${RS} h${-RS} Z`;
+  const dx=side==='L'?x+RS:x-wall; d+=` M${dx} ${y+100} h${wall} v80 h${-wall} Z`});
+ s+=`<path class="i" fill-rule="evenodd" d="${d}"/>`;
+ rooms.forEach(([x,y],k)=>{s+=mono(x+24,y+44,'ROOM '+(k+1),'g');s+=tx(x+24,y+130,P[k].h,38,'i');s+=mono(x+24,y+RS-28,P[k].m)});
+ s+=`<circle class="s" cx="${140+RS-40}" cy="${1010+40}" r="10"/>`;
+ s+=mono(cx0+40,top-18,'ENTER','i','middle');
+ s+=`<line class="hg" x1="${cx0+40}" y1="${top+20}" x2="${cx0+40}" y2="${bot-30}" stroke-dasharray="2 8"/>`;
+ s+=mono(64,1366,'MOVE THROUGH THE CORRIDOR · DWELL IN THE ROOMS','g');
+ document.getElementById('A').innerHTML=s;}
+
+/* B: three proofs */
+{let s='';
+ s+=mono(64,84,'ACUMEN')+mono(936,84,'PARTI B','g','end');
+ s+=tx(64,214,['Motion','department'],128,'i',0.98);
+ const rows=[430,750,1070],H=270;
+ rows.forEach(y=>{s+=`<line class="hl" x1="64" y1="${y-24}" x2="936" y2="${y-24}" stroke-width="1"/>`});
+ // 1 tangle to circle
+ {const y=rows[0];let pts=[];let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<26;i++)pts.push([90+r()*190,y+30+r()*190]);
+  s+=`<polyline class="hl" stroke-width="1.2" points="${pts.map(p=>p.map(v=>v.toFixed(0)).join(',')).join(' ')}"/>`;
+  s+=`<line class="hl" x1="300" y1="${y+125}" x2="352" y2="${y+125}"/><path class="i" d="M352 ${y+117} l14 8 l-14 8 Z"/>`;
+  s+=`<circle class="hl" cx="450" cy="${y+125}" r="78" stroke-width="2.5"/><circle class="i" cx="450" cy="${y+125}" r="6"/>`;
+  s+=mono(185,y+H,'COMPLEX','g','middle')+mono(450,y+H,'DRAWN','i','middle');}
+ // 2 sagging talk vs rising motion
+ {const y=rows[1];
+  s+=`<line class="hg" x1="90" y1="${y+220}" x2="530" y2="${y+220}"/>`;
+  s+=`<path class="hl" stroke-dasharray="3 6" d="M90 ${y+60} C 220 ${y+70}, 330 ${y+150}, 530 ${y+205}"/>`;
+  let d=`M90 ${y+70}`;for(let k=0;k<5;k++){const x=90+k*88;d+=` L${x+60} ${y+70-k*9} L${x+66} ${y+46-k*9} L${x+72} ${y+70-k*9-4}`}
+  s+=`<path class="hl" stroke-width="2.5" d="${d} L530 ${y+30}"/>`;
+  s+=mono(534,y+30,'MOTION','i')+mono(534,y+206,'TALK','g')+mono(90,y+H,'ATTENTION OVER TIME','g');}
+ // 3 seen vs heard
+ {const y=rows[2];
+  s+=`<rect class="i" x="90" y="${y+30}" width="180" height="180"/><circle class="s" cx="180" cy="${y+120}" r="11"/>`;
+  s+=`<rect class="hl" x="330" y="${y+30}" width="180" height="180" stroke-dasharray="14 10 4 18 2 26" stroke-width="1.2"/>`;
+  s+=mono(180,y+H-14,'SEEN','i','middle')+mono(420,y+H-14,'HEARD','g','middle');}
+ rows.forEach((y,k)=>{s+=tx(610,y+90,P[k].h,46,'i');s+=mono(610,y+200,P[k].m)});
+ s+=mono(64,1366,'SHOWN, NOT TOLD','g');
+ document.getElementById('B').innerHTML=s;}
+
+/* C: box subtracted */
+{let s='';
+ s+=mono(64,84,'ACUMEN')+mono(936,84,'PARTI C','g','end');
+ s+=tx(64,214,['Motion','department'],128,'i',0.98);
+ const bx=64,by=400,BS=872;
+ const cx=290,cy=620,cr=170, ry=820,rh=150, nx=560,ny=1000;
+ const circ=`M${cx-cr} ${cy} a${cr} ${cr} 0 1 0 ${2*cr} 0 a${cr} ${cr} 0 1 0 ${-2*cr} 0 Z`;
+ const box=`M${bx} ${by} H${bx+BS} V${ry} H${380} V${ry+rh} H${bx+BS} V${ny} H${nx} V${by+BS} H${bx} Z`;
+ s+=`<path class="i" fill-rule="evenodd" d="${box} ${circ}"/>`;
+ s+=tx(cx,cy-16,P[0].h,38,'i',1.04,'middle')+mono(cx,cy+92,P[0].m,'i','middle');
+ s+=`<text class="t i" x="420" y="${ry+70}" font-size="38">Attention fades.</text>`+mono(420,ry+112,P[1].m);
+ s+=`<line class="hl" stroke-width="1" x1="936" y1="${ry}" x2="1000" y2="${ry}"/><line class="hl" stroke-width="1" x1="936" y1="${ry+rh}" x2="1000" y2="${ry+rh}"/>`;
+ s+=mono(916,ry+rh+40,'→ OFF THE PAGE','p','end');
+ s+=tx(nx+32,ny+90,P[2].h,38,'i')+mono(nx+32,ny+214,P[2].m);
+ s+=`<circle class="s" cx="${bx+BS-36}" cy="${ny+40}" r="10"/>`;
+ s+=mono(bx+28,by+BS-28,'THE BOX: THE DRY POINT','p');
+ s+=mono(64,1366,'ONE BOX · THREE SUBTRACTIONS','g');
+ document.getElementById('C').innerHTML=s;}
+}
+</script>
+</body></html>

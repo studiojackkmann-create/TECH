@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why motion posters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Acumen motion brand voice v3, governed by the architecture rules.
+   IDEA: a series of three. Each poster says one reason motion design matters, through one architecture principle.
+   PICTURE: 1 figure-ground (a picture cut from a wall of words); 2 arrival (a sequence of thresholds); 3 make it really there (a huge, heavy "see.").
+   COLOUR and TYPE: paper, ink, graphite, one orange-red signal each. Inter statements, IBM Plex Mono labels.
+   LAYOUT: each poster beside its point and principle. */
+:root{color-scheme:light dark;--paper:light-dark(#F2F1EC,#111111);--ink:light-dark(#111111,#F2F1EC);--graphite:light-dark(#8A8A87,#7A7A77);--stone:light-dark(#D9D9D6,#1C1C1B);--signal:#E8472B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,14px) 0}
+header h1{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px);display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.poster{background:var(--paper);aspect-ratio:1000/1414;width:100%;overflow:hidden}
+.poster svg{display:block;width:100%;height:100%}
+.t{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em}
+.m{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.16em}
+.i{fill:var(--ink)}.p{fill:var(--paper)}.g{fill:var(--graphite)}.s{fill:var(--signal)}
+.hl{stroke:var(--ink);stroke-width:1.5;fill:none}.hg{stroke:var(--graphite);stroke-width:1;fill:none}
+.notes h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:500;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.notes p{margin:0 0 14px;max-width:60ch}
+.notes b{font:500 13px/1.4 "IBM Plex Mono",monospace;display:block;letter-spacing:.06em}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header>
+<h1>Why motion: one point, one principle, one poster</h1>
+<p>A series of three. Each poster makes one reason motion design matters, and makes it through one architecture principle, so the layout itself proves the point.</p>
+</header>
+
+<section class="wrap"><div class="poster" role="img" aria-label="Poster 1: a wall of tiny technical text fills the page. A large circle is cut out of it, and inside the empty circle it says People are visual."><svg id="A" viewBox="0 0 1000 1414"></svg></div>
+<div class="notes"><h2>1. People are visual</h2>
+<p><b>PRINCIPLE · FIGURE AND GROUND</b>The complex point is written out in full as a wall of tiny text, and nobody will read it. The picture is cut out of it: a circle that you see instantly. The words have become ground and the image is the figure. That's the point itself: the explanation is there, but the picture is what lands.</p>
+<p><b>HOW IT HOLDS THE RULE</b>The circle is never drawn. It exists only where the text stops, so you read the empty shape as the object. The signal sits inside it.</p>
+<p><b>NOTE</b>The texture text is deliberately below the label size minimum. It isn't meant to be read.</p></div></section>
+
+<section class="wrap"><div class="poster" role="img" aria-label="Poster 2: Attention fades. A path runs down the page through a sequence of thresholds: a gate, a winding passage, a narrow opening and a ring, arriving in a large framed room that says Motion gives it somewhere to go."><svg id="B" viewBox="0 0 1000 1414"></svg></div>
+<div class="notes"><h2>2. Attention fades</h2>
+<p><b>PRINCIPLE · SPACES ARE SHAPED BY HOW WE ARRIVE IN THEM</b>A flat talk loses people because nothing changes. This poster is a route: a gate, a winding passage, a squeeze, a ring and then the room. Every threshold is a new beat, and each one pulls the eye on to the next.</p>
+<p><b>HOW IT HOLDS THE RULE</b>The problem sits at the entrance and the answer is the room you arrive in, the largest space on the page. The beat labels turn the route into a film's timeline. It's drawn from your arrival sketch.</p></div></section>
+
+<section class="wrap"><div class="poster" role="img" aria-label="Poster 3: We remember, then the word see set enormous and heavy across the page with an orange-red full stop, then not what we hear in tiny light grey type."><svg id="C" viewBox="0 0 1000 1414"></svg></div>
+<div class="notes"><h2>3. We remember what we see</h2>
+<p><b>PRINCIPLE · IF IT SHOULD FEEL A QUALITY, MAKE IT REALLY HAVE IT</b>If seeing is what sticks, then "see" has to be the thing you can't miss. It's set huge and heavy, filling the page. "Not what we hear" is tiny, light and grey, so it's almost not there, the way spoken points fade.</p>
+<p><b>HOW IT HOLDS THE RULE</b>There's no hint and no subtlety. It's the book's "make it THICK" example, applied to a word. The full stop is the signal, the one dot you'll remember.</p></div></section>
+
+<script>
+{
+const tx=(x,y,lines,size,cls,lh=1.04,anchor='start',w=500)=>`<text class="t ${cls}" x="${x}" y="${y}" font-size="${size}" style="font-weight:${w}" text-anchor="${anchor}">${lines.map((l,i)=>`<tspan x="${x}" dy="${i?size*lh:0}">${l}</tspan>`).join('')}</text>`;
+const mono=(x,y,s,cls='i',a='start')=>`<text class="m ${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const head=(n)=>mono(64,84,'ACUMEN · MOTION DEPARTMENT')+mono(936,84,n+' / 3','g','end');
+
+/* 1: figure-ground */
+{const words='Inference requests are batched across accelerator nodes, routed through a scheduler that weighs queue depth, memory pressure and model residency, then streamed back token by token while a cache layer keeps recent context warm and a fallback path reroutes traffic when a node degrades below its latency budget. ';
+ let s=head('1');const cx=500,cy=720,R=330;
+ s+=`<defs><mask id="cut"><rect width="1000" height="1414" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#000"/></mask></defs><g mask="url(#cut)">`;
+ const txt=words.repeat(3).toUpperCase();
+ for(let y=150,k=0;y<1300;y+=17,k++){const off=(k*37)%words.length;s+=`<text class="i" x="64" y="${y}" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1" textLength="872" lengthAdjust="spacingAndGlyphs">${txt.slice(off,off+118)}</text>`}
+ s+='</g>';
+ s+=tx(cx,cy-10,['People are','visual.'],78,'i',1.0,'middle');
+ s+=mono(cx,cy+130,'COMPLEX POINTS, DRAWN','i','middle');
+ s+=`<circle class="s" cx="${cx}" cy="${cy-200}" r="11"/>`;
+ s+=mono(64,1366,'PRINCIPLE: FIGURE AND GROUND','g');
+ document.getElementById('A').innerHTML=s;}
+
+/* 2: arrival */
+{let s=head('2');const x=500;
+ s+=tx(64,250,['Attention','fades.'],104,'i',0.98);
+ s+=`<line class="hl" x1="${x}" y1="330" x2="${x}" y2="900" stroke-width="1.2"/><path class="i" d="M${x-12} 892 L${x} 914 L${x+12} 892 Z"/>`;
+ // gate
+ s+=`<rect class="hl" x="${x-44}" y="350" width="88" height="70"/><rect class="hl" x="${x-36}" y="358" width="72" height="54" stroke-width="1"/>`;
+ [[x-44,350],[x+44,350],[x-44,420],[x+44,420]].forEach(([a,b])=>s+=`<rect class="i" x="${a-8}" y="${b-8}" width="16" height="16"/>`);
+ // winding passage
+ const wav=(ox)=>{let d=`M${ox} 460`;for(let k=0;k<4;k++)d+=` q ${k%2?-26:26} 18 0 36`;return d};
+ s+=`<path class="hl" stroke-width="3" d="${wav(x-62)}"/><path class="hl" stroke-width="3" d="${wav(x+62)}"/>`;
+ // squeeze
+ s+=`<path class="i" d="M${x-130} 640 h104 v14 h-14 v42 h14 v14 h-104 Z"/><path class="i" d="M${x+130} 640 h-104 v14 h14 v42 h-14 v14 h104 Z"/>`;
+ // ring
+ s+=`<circle class="hl" cx="${x}" cy="800" r="56" stroke-width="3"/><circle class="hl" cx="${x}" cy="800" r="44" stroke-width="1.2"/>`;
+ // labels
+ [['BEAT 1 · GATE',385],['BEAT 2 · PASSAGE',535],['BEAT 3 · SQUEEZE',675],['BEAT 4 · RING',805]].forEach(([l,y])=>s+=mono(936,y,l,'g','end'));
+ // room
+ const rx=150,ry=930,rw=700,rh=340;
+ s+=`<rect class="hl" x="${rx}" y="${ry}" width="${rw}" height="${rh}" stroke-width="3"/><rect class="hl" x="${rx+16}" y="${ry+16}" width="${rw-32}" height="${rh-32}" stroke-width="1.2"/>`;
+ [[rx+30,ry+30],[rx+rw-30,ry+30],[rx+30,ry+rh-30],[rx+rw-30,ry+rh-30]].forEach(([a,b])=>s+=`<circle class="i" cx="${a}" cy="${b}" r="8"/>`);
+ s+=`<rect class="p" x="${x-40}" y="${ry-4}" width="80" height="22"/>`;
+ s+=tx(x,ry+150,['Motion gives it','somewhere to go.'],58,'i',1.05,'middle');
+ s+=mono(x,ry+262,'ARRIVAL','i','middle');
+ s+=`<circle class="s" cx="${x}" cy="${ry+70}" r="10"/>`;
+ s+=mono(64,1366,'PRINCIPLE: SPACES ARE SHAPED BY HOW WE ARRIVE IN THEM','g');
+ document.getElementById('B').innerHTML=s;}
+
+/* 3: make it really there */
+{let s=head('3');
+ s+=tx(64,440,['We remember'],72,'i');
+ s+=`<text class="t i" x="34" y="980" font-size="500" style="font-weight:800;letter-spacing:-.06em">see<tspan class="s">.</tspan></text>`;
+ s+=`<text class="t g" x="66" y="1120" font-size="24" style="font-weight:300;letter-spacing:.02em">not what we hear.</text>`;
+ s+=mono(64,1366,'PRINCIPLE: IF IT SHOULD FEEL A QUALITY, MAKE IT REALLY HAVE IT','g');
+ document.getElementById('C').innerHTML=s;}
+}
+</script>
+</body></html>

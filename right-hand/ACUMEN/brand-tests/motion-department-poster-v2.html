@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion department poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Acumen motion brand voice v2: annotated precision, shaped by space.
+   IDEA: an architect's figure-ground plate. The growth curve is never drawn as a line: it is the edge where ink (figure) gives way to paper (ground).
+   PICTURE: a black field whose lower edge rises; the curve stops, bars imply where it goes, the signal waits in the open space it never reaches.
+   COLOUR and TYPE: paper, ink, graphite, one orange-red signal. Inter for the statement, IBM Plex Mono caps for labels.
+   LAYOUT: compression (ink, top-left) to release (open paper, bottom-right). The reader arrives at "department". */
+:root{color-scheme:light dark;--paper:light-dark(#F2F1EC,#111111);--ink:light-dark(#111111,#F2F1EC);--graphite:light-dark(#8A8A87,#7A7A77);--stone:light-dark(#D9D9D6,#1C1C1B);--signal:#E8472B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,56px) max(4vw,14px);display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.poster{background:var(--paper);aspect-ratio:1000/1414;width:100%;overflow:hidden}
+.poster svg{display:block;width:100%;height:100%}
+.t{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.045em}
+.m{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.18em}
+.on-ink{fill:var(--paper)}.on-paper{fill:var(--ink)}.g{fill:var(--graphite)}
+.field{fill:var(--ink)}
+.h{stroke:var(--ink);stroke-width:1;fill:none}.hp{stroke:var(--paper);stroke-width:1;fill:none}
+.bar{stroke:var(--ink);stroke-width:12;stroke-linecap:butt}
+.s{fill:var(--signal)}
+.rise{transform-box:view-box;transform-origin:0 1414px;animation:rise 1.8s cubic-bezier(.7,0,.2,1) .2s both}
+@keyframes rise{from{transform:translateY(420px)}to{transform:none}}
+.bar,.late{opacity:0;animation:snap .01s linear forwards}
+.last{opacity:0;animation:snap .01s linear 3s forwards}
+@keyframes snap{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.bar,.late,.last{animation:none!important;opacity:1}}
+.notes h1{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.notes p{margin:0 0 14px;max-width:62ch}
+.notes ol{list-style:none;padding:0;margin:0}.notes li{margin:0 0 12px}
+.notes .k{font:500 13px/1.4 "IBM Plex Mono",monospace;display:block}
+.replay{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.08em;min-height:44px;padding:0 18px;background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer;margin:4px 0 20px}
+.replay:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main class="wrap">
+<div class="poster" role="img" aria-label="Poster: the word Motion knocked out of a large black field whose lower edge rises from left to right like a growth curve. The edge stops, short bars imply its path, and one orange-red dot waits in the open paper. The word department sits small in the open space below.">
+<svg id="p" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<section class="notes">
+<h1>Test 02: the graph is the space, not a line</h1>
+<p>Rebuilt around your three principles. Nothing here is a chart in the usual sense: the rise is the edge where ink gives way to paper.</p>
+<button class="replay" id="replay" type="button">↺ REPLAY</button>
+<ol id="findings"></ol>
+</section>
+</main>
+<script>
+{
+const svg=document.getElementById('p');
+const W=1000,H=1414,XE=760,X_END=930,Y0=1080,Y_END=300;
+const cy=x=>Y0-(Y0-Y_END)*Math.pow(x/X_END,1.9);
+let edge=[];for(let x=XE;x>=0;x-=10)edge.push(`${x} ${cy(x).toFixed(1)}`);
+const field=`M0 0 L${XE} 0 L${XE} ${cy(XE).toFixed(1)} L${edge.join(' L')} Z`;
+// implied continuation: bars along the curve's path, past where the ink stops
+let bars='';const steps=[800,838,876];
+steps.forEach((x,i)=>{const x2=x+20,d=`${i*0.18+2}s`;bars+=`<line class="bar" style="animation-delay:${d}" x1="${x}" y1="${cy(x).toFixed(1)}" x2="${x2}" y2="${cy(x2).toFixed(1)}"/>`});
+// y ticks on the right edge, no axis line (implied scale)
+let ticks='';for(let v=1;v<=4;v++){const y=Y0-(Y0-Y_END)*(v-1)/4;ticks+=`<line class="h" x1="958" y1="${y}" x2="972" y2="${y}"/><text class="m g" x="950" y="${y+5}" text-anchor="end">×${v}</text>`}
+const ex=X_END,ey=Y_END;
+svg.innerHTML=`
+<defs><clipPath id="inF"><path d="${field}"/></clipPath><mask id="outF"><rect width="${W}" height="${H}" fill="#fff"/><path d="${field}" fill="#000"/></mask></defs>
+<g class="rise"><path class="field" d="${field}"/></g>
+<text class="m on-ink" x="48" y="72">ACUMEN</text>
+<text class="m on-ink" x="48" y="96" opacity=".7">AC-MD-002 · FIG. 02</text>
+<text class="t on-ink" x="34" y="330" font-size="252" clip-path="url(#inF)">Motion</text>
+<text class="t on-paper" x="34" y="330" font-size="252" mask="url(#outF)">Motion</text>
+<line class="hp" x1="48" y1="380" x2="48" y2="940" opacity=".5"/>
+<text class="m on-ink" x="64" y="944" opacity=".8">FIGURE · INK</text>
+${ticks}
+${bars}
+<g class="late" style="animation-delay:2.6s"><circle cx="${ex}" cy="${ey}" r="36" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 5"/>
+<text class="m on-paper" x="${ex}" y="${ey-58}" text-anchor="middle">×5</text></g>
+<circle class="s last" cx="${ex}" cy="${ey}" r="11"/>
+<text class="t on-paper" x="936" y="1262" font-size="78" text-anchor="end">department</text>
+<line class="h" x1="520" y1="1010" x2="520" y2="1186"/><circle cx="520" cy="1010" r="4" class="on-paper"/>
+<text class="m g" x="534" y="1186">GROUND · GROWTH</text>
+<text class="m on-paper" x="48" y="1366">SPACES ARE SHAPED BY HOW WE ARRIVE IN THEM</text>
+<text class="m g" x="936" y="1366" text-anchor="end">02.12.26</text>`;
+const F=[
+ ['1 · ARRIVAL','You enter compressed: tiny labels, then "Motion" pressed into the black. The edge rises and the page opens into paper, and you arrive at "department" in the biggest empty space. Compression, then release.'],
+ ['FIGURE BECOMES GROUND','The "n" of Motion runs off the ink and turns from paper to ink as it crosses: the same letter is figure on one side and ground on the other.'],
+ ['2–3 · IMPLIED','The curve is never drawn. It is apparent from the edge of the ink, the bars carry it on after the ink stops, and the target dot sits where it would land. There is no axis line, just ticks.'],
+ ['4 · FIGURE-GROUND','Growth is the ground: the paper under the edge gets bigger as the line rises. The ink field is the figure, and both are shaped on purpose. Labelled the way your sketch labels them.'],
+ ['WHAT CHANGED FROM 01','The boxed chart, gridlines and info rows are gone. One shape does the work, and about 55% of the page is empty but shaped.'],
+ ['IN MOTION','The ink field slides up, the bars snap on one by one, and the signal arrives last.'],
+ ['STILL OPEN','Department name casing. This keeps sentence case until you say otherwise.']
+];
+const ol=document.getElementById('findings');
+for(const [k,t] of F){const li=document.createElement('li');const sp=document.createElement('span');sp.className='k';sp.textContent=k;li.append(sp,document.createTextNode(t));ol.append(li)}
+document.getElementById('replay').addEventListener('click',()=>{for(const el of svg.querySelectorAll('.rise,.bar,.late,.last')){const a=el.style.animationDelay;el.style.animation='none';void el.getBoundingClientRect();el.style.animation='';el.style.animationDelay=a}});
+}
+</script>
+</body></html>

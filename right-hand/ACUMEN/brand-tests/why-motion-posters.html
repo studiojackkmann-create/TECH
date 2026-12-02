@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why motion posters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Acumen motion brand voice v3, governed by the architecture rules.
+   IDEA: a series of ten. Each poster says one reason motion design matters, through one architecture principle.
+   PICTURE: ten posters, each a single idea drawn in ink on paper.
+   COLOUR and TYPE: paper, ink, graphite, one orange-red signal each. Inter statements, IBM Plex Mono labels.
+   LAYOUT: a two-column gallery, each poster captioned with its point and principle. */
+:root{color-scheme:light dark;--paper:light-dark(#F2F1EC,#111111);--ink:light-dark(#111111,#F2F1EC);--graphite:light-dark(#8A8A87,#7A7A77);--stone:light-dark(#D9D9D6,#1C1C1B);--signal:#E8472B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,14px) 8px}
+header h1{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:66ch}
+.grid{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.poster{background:var(--paper);aspect-ratio:1000/1414;width:100%;overflow:hidden}
+.poster svg{display:block;width:100%;height:100%}
+figcaption{padding-top:14px}
+figcaption b{font:500 13px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;display:block;margin-bottom:4px}
+figcaption span{display:block;max-width:60ch}
+figure{margin:0}
+.t{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em}
+.m{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.16em}
+.i{fill:var(--ink)}.p{fill:var(--paper)}.g{fill:var(--graphite)}.s{fill:var(--signal)}
+.hl{stroke:var(--ink);stroke-width:1.5;fill:none}.hg{stroke:var(--graphite);stroke-width:1;fill:none}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* solo mode for PNG export: #solo-N */
+body.solo header,body.solo figcaption{display:none}
+body.solo{background:var(--paper)}
+body.solo .grid{display:block;padding:0;max-width:none}
+body.solo figure{display:none;width:1000px;height:1414px}
+body.solo figure.on{display:block}
+</style></head><body>
+<header>
+<h1>Why motion: ten posters, one point and one principle each</h1>
+<p>Three problems motion design solves: people are visual, attention fades, and we remember what we see. Each poster takes one of them and makes it through one architecture principle, so the layout proves the point. Posters 1–3 are the previous set.</p>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+{
+const tx=(x,y,lines,size,cls,lh=1.04,anchor='start',w=500)=>`<text class="t ${cls}" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" style="font-weight:${w}">${lines.map((l,i)=>`<tspan x="${x}" dy="${i?size*lh:0}">${l}</tspan>`).join('')}</text>`;
+const mono=(x,y,s,cls='i',a='start')=>`<text class="m ${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const head=n=>mono(64,84,'ACUMEN · MOTION DEPARTMENT')+mono(936,84,String(n).padStart(2,'0')+' / 10','g','end');
+const foot=s=>mono(64,1366,'PRINCIPLE: '+s,'g');
+let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+
+const posters=[
+{pt:'People are visual',pr:'Figure and ground',cap:'The complex point is written out as a wall of tiny text nobody will read. The circle cut from it is what you see first. The words become ground and the picture is the figure.',
+ alt:'A wall of tiny technical text with a large circle cut out of it, holding the words People are visual.',
+ f(n){const words='Inference requests are batched across accelerator nodes, routed through a scheduler that weighs queue depth, memory pressure and model residency, then streamed back token by token while a cache layer keeps recent context warm and a fallback path reroutes traffic when a node degrades below its latency budget. ';
+ let s=head(n);const cx=500,cy=720,R=330;
+ s+=`<defs><mask id="cut${n}"><rect width="1000" height="1414" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#000"/></mask></defs><g mask="url(#cut${n})">`;
+ const txt=words.repeat(3).toUpperCase();
+ for(let y=150,k=0;y<1300;y+=17,k++){const off=(k*37)%words.length;s+=`<text class="i" x="64" y="${y}" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1" textLength="872" lengthAdjust="spacingAndGlyphs">${txt.slice(off,off+118)}</text>`}
+ s+='</g>'+tx(cx,cy-10,['People are','visual.'],78,'i',1.0,'middle')+mono(cx,cy+130,'COMPLEX POINTS, DRAWN','i','middle')+`<circle class="s" cx="${cx}" cy="${cy-200}" r="11"/>`;
+ return s+foot('FIGURE AND GROUND');}},
+
+{pt:'Attention fades',pr:'Arrival',cap:'A route of thresholds (gate, passage, squeeze, ring) with each one a new beat. The problem is at the entrance and the answer is the room you arrive in.',
+ alt:'Attention fades. A path runs down through a gate, a winding passage, a narrow opening and a ring into a framed room that says Motion gives it somewhere to go.',
+ f(n){let s=head(n);const x=500;
+ s+=tx(64,250,['Attention','fades.'],104,'i',0.98);
+ s+=`<line class="hl" x1="${x}" y1="330" x2="${x}" y2="900" stroke-width="1.2"/><path class="i" d="M${x-12} 892 L${x} 914 L${x+12} 892 Z"/>`;
+ s+=`<rect class="hl" x="${x-44}" y="350" width="88" height="70"/><rect class="hl" x="${x-36}" y="358" width="72" height="54" stroke-width="1"/>`;
+ [[x-44,350],[x+44,350],[x-44,420],[x+44,420]].forEach(([a,b])=>s+=`<rect class="i" x="${a-8}" y="${b-8}" width="16" height="16"/>`);
+ const wav=ox=>{let d=`M${ox} 460`;for(let k=0;k<4;k++)d+=` q ${k%2?-26:26} 18 0 36`;return d};
+ s+=`<path class="hl" stroke-width="3" d="${wav(x-62)}"/><path class="hl" stroke-width="3" d="${wav(x+62)}"/>`;
+ s+=`<path class="i" d="M${x-130} 640 h104 v14 h-14 v42 h14 v14 h-104 Z"/><path class="i" d="M${x+130} 640 h-104 v14 h14 v42 h-14 v14 h104 Z"/>`;
+ s+=`<circle class="hl" cx="${x}" cy="800" r="56" stroke-width="3"/><circle class="hl" cx="${x}" cy="800" r="44" stroke-width="1.2"/>`;
+ [['BEAT 1 · GATE',385],['BEAT 2 · PASSAGE',535],['BEAT 3 · SQUEEZE',675],['BEAT 4 · RING',805]].forEach(([l,y])=>s+=mono(936,y,l,'g','end'));
+ const rx=150,ry=930,rw=700,rh=340;
+ s+=`<rect class="hl" x="${rx}" y="${ry}" width="${rw}" height="${rh}" stroke-width="3"/><rect class="hl" x="${rx+16}" y="${ry+16}" width="${rw-32}" height="${rh-32}" stroke-width="1.2"/>`;
+ [[rx+30,ry+30],[rx+rw-30,ry+30],[rx+30,ry+rh-30],[rx+rw-30,ry+rh-30]].forEach(([a,b])=>s+=`<circle class="i" cx="${a}" cy="${b}" r="8"/>`);
+ s+=`<rect class="p" x="${x-40}" y="${ry-4}" width="80" height="22"/>`+tx(x,ry+150,['Motion gives it','somewhere to go.'],58,'i',1.05,'middle')+mono(x,ry+262,'ARRIVAL','i','middle')+`<circle class="s" cx="${x}" cy="${ry+70}" r="10"/>`;
+ return s+foot('SPACES ARE SHAPED BY HOW WE ARRIVE IN THEM');}},
+
+{pt:'We remember what we see',pr:'Make it really have the quality',cap:'If seeing is what sticks, "see" has to be impossible to miss: huge and heavy. "Not what we hear" is tiny, light and grey. The full stop is the signal.',
+ alt:'We remember, then the word see set enormous and heavy with an orange-red full stop, then not what we hear in tiny grey type.',
+ f(n){let s=head(n);
+ s+=tx(64,440,['We remember'],72,'i');
+ s+=`<text class="t i" x="34" y="980" font-size="500" style="font-weight:800;letter-spacing:-.06em">see<tspan class="s">.</tspan></text>`;
+ s+=`<text class="t g" x="66" y="1120" font-size="24" style="font-weight:300;letter-spacing:.02em">not what we hear.</text>`;
+ return s+foot('IF IT SHOULD FEEL A QUALITY, MAKE IT REALLY HAVE IT');}},
+
+{pt:'People are visual',pr:'Work hierarchically',cap:'The poster is shown mid-drawing: light guide lines laid over the whole sheet, and only one shape inked. The picture comes out of the structure, the way a complex point becomes clear when it’s drawn.',
+ alt:'Grey construction lines, a square with diagonals and an inscribed circle, with one smaller circle inked solid black, and the words People are visual set on a visible baseline.',
+ f(n){let s=head(n);
+ [200,330,1220].forEach(y=>s+=`<line class="hg" x1="0" y1="${y}" x2="1000" y2="${y}" stroke-dasharray="3 6"/>`);
+ [64,936].forEach(x=>s+=`<line class="hg" x1="${x}" y1="0" x2="${x}" y2="1414" stroke-dasharray="3 6"/>`);
+ s+=tx(64,330,['People are visual.'],92,'i');
+ const X=150,Y=480,S=700;
+ s+=`<rect class="hg" x="${X}" y="${Y}" width="${S}" height="${S}"/><line class="hg" x1="${X}" y1="${Y}" x2="${X+S}" y2="${Y+S}"/><line class="hg" x1="${X+S}" y1="${Y}" x2="${X}" y2="${Y+S}"/>`;
+ s+=`<line class="hg" x1="${X+S/2}" y1="${Y-40}" x2="${X+S/2}" y2="${Y+S+40}"/><line class="hg" x1="${X-40}" y1="${Y+S/2}" x2="${X+S+40}" y2="${Y+S/2}"/>`;
+ s+=`<circle class="hg" cx="${X+S/2}" cy="${Y+S/2}" r="${S/2}"/><circle class="hg" cx="${X+S/2}" cy="${Y+S/2}" r="${S/4}"/>`;
+ s+=`<circle class="hg" cx="${X+S*0.75}" cy="${Y+S*0.25}" r="${S/4}"/>`;
+ s+=`<circle class="i" cx="${X+S*0.75}" cy="${Y+S*0.25}" r="${S/8}"/><circle class="s" cx="${X+S*0.75}" cy="${Y+S*0.25}" r="10"/>`;
+ s+=mono(X,Y+S+80,'WHOLE FIRST · THEN DETAIL','i')+mono(936,1210,'BASELINE','g','end');
+ return s+foot('DRAW HIERARCHICALLY');}},
+
+{pt:'Attention fades',pr:'Shape dynamics',cap:'A square is static, so the problem sits in one and goes nowhere. A long rectangle is directional, so the answer runs along a bar that pulls the eye off the page.',
+ alt:'A black square holding the words Attention fades, labelled static, and below it a long black bar running off the right edge holding the words Motion keeps it moving, labelled directional.',
+ f(n){let s=head(n);
+ s+=`<rect class="i" x="64" y="360" width="400" height="400"/>`+tx(100,470,['Attention','fades.'],64,'p',1.0)+mono(64,800,'SQUARE · STATIC · RESTS','g');
+ s+=`<rect class="i" x="64" y="960" width="936" height="150"/>`+`<text class="t p" x="100" y="1056" font-size="64">Motion keeps it moving.</text>`;
+ s+=`<circle class="s" cx="968" cy="1035" r="10"/>`+mono(64,1150,'RECTANGLE · DIRECTIONAL · PULLS','i');
+ return s+foot('GEOMETRIC SHAPES HAVE BUILT-IN DYNAMICS');}},
+
+{pt:'We remember what we see',pr:'Apparent but not explicit',cap:'"See" is only half drawn, cut into bands, and your eye finishes it anyway. Having completed it yourself is why it stays with you.',
+ alt:'We remember what we, then the word see set huge but cut into horizontal bands so only half of it is drawn, then a line saying your eye finished the word.',
+ f(n){let s=head(n);
+ s+=tx(64,360,['We remember','what we'],72,'i',1.02);
+ let m=`<defs><mask id="bands${n}"><rect width="1000" height="1414" fill="#000"/>`;for(let y=560;y<1000;y+=40)m+=`<rect x="0" y="${y}" width="1000" height="22" fill="#fff"/>`;m+='</mask></defs>';
+ s+=m+`<g mask="url(#bands${n})"><text class="t i" x="34" y="960" font-size="500" style="font-weight:800;letter-spacing:-.06em">see</text></g>`;
+ s+=`<circle class="s" cx="900" cy="935" r="26"/>`;
+ s+=mono(64,1110,'YOUR EYE FINISHED THE WORD.','i')+mono(64,1138,'THAT’S WHY IT STAYS.','i');
+ return s+foot('APPARENT BUT NOT EXPLICIT');}},
+
+{pt:'People are visual',pr:'Less is more',cap:'One shape and one sentence. The circle is understood before the words are read.',
+ alt:'One very large black circle filling the page, with the words People are visual small beneath it.',
+ f(n){let s=head(n);
+ s+=`<circle class="i" cx="500" cy="700" r="380"/><circle class="s" cx="500" cy="700" r="11"/>`;
+ s+=tx(64,1220,['People are visual.'],56,'i')+mono(64,1262,'ONE SHAPE · ONE LINE','g');
+ return s+foot('LESS IS MORE');}},
+
+{pt:'Attention fades',pr:'Move and dwell',cap:'Scattered blocks leave open space that the eye wanders through, which is where attention drifts. Four blocks close into a courtyard, a shaped space where it stays. Motion design builds the courtyard.',
+ alt:'Attention fades. Small black blocks scattered across the page with curved arrows wandering between them, and four L-shaped blocks enclosing a small courtyard with an orange-red dot inside.',
+ f(n){let s=head(n);seed=11;
+ s+=tx(64,250,['Attention','fades.'],104,'i',0.98);
+ const cx=500,cy=800;
+ for(let k=0;k<22;k++){const x=80+rnd()*820,y=420+rnd()*800;if(Math.abs(x-cx)<230&&Math.abs(y-cy)<230)continue;const w=26+rnd()*44,h=20+rnd()*44,a=(rnd()*60-30).toFixed(0);s+=`<rect class="i" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" transform="rotate(${a} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
+ const L=(x,y,r)=>`<path class="i" transform="translate(${x} ${y}) rotate(${r})" d="M0 0 h120 v40 h-80 v80 h-40 Z"/>`;
+ s+=L(cx-130,cy-130,0)+L(cx+130,cy-130,90)+L(cx+130,cy+130,180)+L(cx-130,cy+130,270);
+ s+=`<circle class="s" cx="${cx}" cy="${cy}" r="10"/>`+mono(cx,cy+34,'DWELL','i','middle');
+ ['M120 1180 C 260 1060, 160 960, 300 880','M880 470 C 760 560, 900 640, 760 720','M860 1180 C 760 1100, 900 1000, 760 940'].forEach(d=>s+=`<path class="hl" stroke-width="1.2" d="${d}"/>`);
+ s+=mono(120,1210,'MOVE','g')+tx(64,1300,['Motion builds somewhere for it to stay.'],34,'i');
+ return s+foot('WE MOVE THROUGH NEGATIVE SPACE AND DWELL IN POSITIVE SPACE');}},
+
+{pt:'We remember what we see',pr:'Be specific',cap:'Not a general claim but a specific, testable one: tomorrow you’ll remember the red dot and not the sentence. For once the signal is allowed to be big, because it’s the subject.',
+ alt:'A large orange-red dot. Below it: You will remember the red dot, and a long grey sentence that you will not remember.',
+ f(n){let s=head(n);
+ s+=`<circle class="s" cx="620" cy="620" r="170"/>`;
+ s+=tx(64,1040,['You’ll remember','the red dot.'],72,'i',1.02);
+ s+=`<text class="t g" x="66" y="1200" font-size="19" style="font-weight:400;letter-spacing:0">You won’t remember this sentence, which explains in some detail why images are</text>`;
+ s+=`<text class="t g" x="66" y="1226" font-size="19" style="font-weight:400;letter-spacing:0">retained far better than words that are spoken or written down.</text>`;
+ return s+foot('THE MORE SPECIFIC THE IDEA, THE GREATER ITS APPEAL');}},
+
+{pt:'Attention fades',pr:'Lettering: never let a horizontal sag',cap:'A drooping line looks tired, and here it literally does. The talk sags and thins out across the page. The answer sits dead level on a hard guide line.',
+ alt:'A line of text that droops and fades across the page reading attention fades as the point goes on and on, and below it a crisp level line reading Motion keeps it up, sitting on a guide line.',
+ f(n){let s=head(n);
+ s+=`<defs><path id="sag${n}" d="M64 360 C 360 372, 600 520, 900 860"/><linearGradient id="fd${n}" x1="0" x2="1"><stop offset="0" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--graphite)" stop-opacity=".25"/></linearGradient></defs>`;
+ s+=`<text class="t" font-size="44" style="fill:url(#fd${n})"><textPath href="#sag${n}">Attention fades as the point goes on and on and on…</textPath></text>`;
+ s+=`<line class="hg" x1="0" y1="1120" x2="1000" y2="1120"/>`+`<text class="t i" x="64" y="1120" font-size="96">Motion keeps it up<tspan class="s">.</tspan></text>`;
+ s+=mono(64,1170,'LEVEL · NEVER FALLING','g');
+ return s+foot('HORIZONTALS MUST NEVER SAG');}}
+];
+const g=document.getElementById('grid');
+g.innerHTML=posters.map((p,k)=>`<figure id="p${k+1}"><div class="poster" role="img" aria-label="Poster ${k+1}: ${p.alt}"><svg viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg">${p.f(k+1)}</svg></div><figcaption><b>${String(k+1).padStart(2,'0')} · ${p.pt.toUpperCase()} × ${p.pr.toUpperCase()}</b><span>${p.cap}</span></figcaption></figure>`).join('');
+const solo=()=>{const m=location.hash.match(/^#solo-(\d+)$/);document.body.classList.toggle('solo',!!m);document.querySelectorAll('figure').forEach((f,k)=>f.classList.toggle('on',!!m&&+m[1]===k+1))};
+solo();addEventListener('hashchange',solo);
+}
+</script>
+</body></html>

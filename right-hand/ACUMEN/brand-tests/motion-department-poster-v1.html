@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion department poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Acumen motion brand voice, "annotated precision". Calm, exact, a little mysterious.
+   IDEA: a survey drawing / technical plate for the department itself.
+   PICTURE: one upward curve drawn in hairline, measured and labelled, signal dot at the top.
+   COLOUR and TYPE: paper, ink, graphite, one orange-red signal. Inter for the statement, IBM Plex Mono caps for labels.
+   LAYOUT: A-series poster, strict margins, huge title vs tiny labels, Swiss hairline rows at the foot. */
+:root{color-scheme:light dark;--paper:light-dark(#F2F1EC,#111111);--ink:light-dark(#111111,#F2F1EC);--graphite:light-dark(#8A8A87,#7A7A77);--stone:light-dark(#D9D9D6,#1C1C1B);--signal:#E8472B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,56px) max(4vw,14px);display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.poster{background:var(--paper);aspect-ratio:1000/1414;width:100%}
+.poster svg{display:block;width:100%;height:100%}
+.t{fill:var(--ink);font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em}
+.m{fill:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.18em}
+.m.g{fill:var(--graphite)}
+.v{fill:var(--ink);font-family:Inter,sans-serif;font-size:22px;letter-spacing:-.01em}
+.h{stroke:var(--ink);stroke-width:1;fill:none}
+.c{stroke:var(--graphite);stroke-width:1;fill:none}
+.d{fill:var(--ink)}
+.s{fill:var(--signal)}
+.curve{stroke:var(--ink);stroke-width:2.25;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.7,0,.2,1) .3s forwards}
+.late{opacity:0;animation:snap .01s linear 2.7s forwards}
+.last{opacity:0;animation:snap .01s linear 3.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes snap{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.curve{animation:none;stroke-dashoffset:0}.late,.last{animation:none;opacity:1}}
+.notes h1{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.notes p{margin:0 0 14px;max-width:62ch}
+.notes ol{padding-left:1.2em;margin:0}.notes li{margin:0 0 12px}
+.notes .k{font:500 13px/1.4 "IBM Plex Mono",monospace;color:var(--ink);display:block}
+.replay{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.08em;min-height:44px;padding:0 18px;background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer;margin:4px 0 20px}
+.replay:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main class="wrap">
+<div class="poster" role="img" aria-label="Poster: Motion department, with an upward hairline curve measured from origin to a target of five times, ending in one orange-red dot.">
+<svg id="p" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg">
+  <text class="m" x="64" y="78">ACUMEN</text>
+  <text class="m" x="400" y="78">MOTION / AC-MD-001</text>
+  <text class="m" x="936" y="78" text-anchor="end">REV 01 · 02.12.26</text>
+  <line class="h" x1="64" y1="98" x2="936" y2="98"/>
+  <text class="t" x="56" y="268" font-size="168">Motion</text>
+  <text class="t" x="56" y="428" font-size="168">department</text>
+  <g id="graph"></g>
+  <line class="h" x1="64" y1="1196" x2="936" y2="1196"/>
+  <text class="m g" x="64" y="1238">SUBJECT</text><text class="v" x="300" y="1240">Motion department, Acumen</text>
+  <line class="h" x1="64" y1="1262" x2="936" y2="1262"/>
+  <text class="m g" x="64" y="1304">MEASURE</text><text class="v" x="300" y="1306">Output capacity, indexed to today</text>
+  <line class="h" x1="64" y1="1328" x2="936" y2="1328"/>
+  <text class="m g" x="64" y="1370">STATUS</text><text class="v" x="300" y="1372">Illustrative curve · brand voice test 01</text>
+</svg>
+</div>
+<section class="notes">
+<h1>Brand voice test 01: what the poster taught us</h1>
+<p>One page that says "Motion department" with an upward graph, built strictly to the brand voice. The curve is illustrative: it shows the 5× capacity goal, not real data.</p>
+<button class="replay" id="replay" type="button">↺ REPLAY DRAW-ON</button>
+<ol id="findings"></ol>
+</section>
+</main>
+<script>
+{
+const g=document.getElementById('graph'), X0=150,X1=880,Y0=1110,Y1=560;
+const x=t=>X0+(X1-X0)*t/12, y=v=>Y0-(Y0-Y1)*(v-1)/4;
+const val=t=>1+4*Math.pow(t/12,1.9);
+let pts=[];for(let i=0;i<=96;i++){const t=i/8;pts.push([x(t),y(val(t))])}
+const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+let s='';
+// y scale: ticks and labels
+for(let v=1;v<=5;v++){const yy=y(v);s+=`<line class="c" x1="${X0-18}" y1="${yy}" x2="${X0-6}" y2="${yy}"/><text class="m" x="${X0-30}" y="${yy+4}" text-anchor="end">×${v}</text>`;
+ if(v>1)s+=`<line class="c" x1="${X0}" y1="${yy}" x2="${X1}" y2="${yy}" stroke-dasharray="1 7"/>`}
+// x axis
+s+=`<line class="h" x1="${X0}" y1="${Y0}" x2="${X1+30}" y2="${Y0}"/>`;
+for(let t=0;t<=12;t++){const xx=x(t),L=t%3?6:12;s+=`<line class="h" x1="${xx}" y1="${Y0}" x2="${xx}" y2="${Y0+L}"/>`;
+ if(t%3===0)s+=`<text class="m" x="${xx}" y="${Y0+34}" text-anchor="middle">T+${String(t).padStart(2,'0')}</text>`}
+s+=`<text class="m g" x="${X1+30}" y="${Y0+60}" text-anchor="end">MONTHS</text>`;
+// dot grid in empty upper-left
+for(let r=0;r<4;r++)for(let c=0;c<8;c++)s+=`<circle class="d" cx="${X0+30+c*16}" cy="${Y1+20+r*16}" r="1.6"/>`;
+// dimension bracket on the right
+const xb=X1+52;s+=`<g class="late"><line class="c" x1="${xb}" y1="${y(1)}" x2="${xb}" y2="${y(5)}"/><line class="c" x1="${xb-6}" y1="${y(1)}" x2="${xb+6}" y2="${y(1)}"/><line class="c" x1="${xb-6}" y1="${y(5)}" x2="${xb+6}" y2="${y(5)}"/><text class="m g" transform="translate(${xb+22},${(y(1)+y(5))/2}) rotate(90)" text-anchor="middle">Δ ×4 · 12 MONTHS</text></g>`;
+// curve
+s+=`<path class="curve" pathLength="1" d="${d}"/>`;
+// origin
+s+=`<rect class="d" x="${x(0)-7}" y="${y(1)-7}" width="14" height="14"/><line class="h" x1="${x(0)}" y1="${y(1)-12}" x2="${x(0)}" y2="${y(1)-58}"/><text class="m" x="${x(0)+10}" y="${y(1)-48}">ORIGIN · T+00</text>`;
+// end: ring, leader, label, signal
+const ex=x(12),ey=y(5);
+s+=`<g class="late"><circle cx="${ex}" cy="${ey}" r="34" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 5"/><line class="h" x1="${ex-34}" y1="${ey}" x2="${ex-150}" y2="${ey}"/><text class="m" x="${ex-160}" y="${ey-8}" text-anchor="end">TARGET ×5</text><text class="m g" x="${ex-160}" y="${ey+14}" text-anchor="end">CAPACITY / T+12</text></g>`;
+s+=`<circle class="s last" cx="${ex}" cy="${ey}" r="9"/>`;
+g.innerHTML=s;
+const F=[
+ ['WORKED','Scale contrast carries it. A 168 px title against 13 px mono labels reads as the brand straight away, with no colour needed.'],
+ ['WORKED','One signal dot, arriving last, is enough. It became the thing the eye ends on, which is what the voice promised.'],
+ ['ADD TO THE VOICE','Chart rules are missing. Proposed: hairline curve with no fill, dotted gridlines only, tick marks instead of an axis box, ×-index or units in mono, signal only on the latest or target point, and a dimension bracket for the change.'],
+ ['ADD TO THE VOICE','A minimum label size. Mono at 13 px on a 1000 px-wide poster gets very small on a phone. Suggest mono labels never below 1.2% of the canvas width (13 px at 1000, 24 px at 1920).'],
+ ['CHANGE','Sentence case on names. The voice says headlines are sentence case, so this reads "Motion department". Jack to say whether the department name keeps capitals as a proper name.'],
+ ['CHANGE','Graphite is for marks, not words. Graphite on paper is about 3.1:1, so graphite labels here are secondary only (SUBJECT, MEASURE). Anything someone must read stays in ink.'],
+ ['CHECK','Dark inverse. Switch your Claude theme to dark to see the inverse. Signal on ink reads better (4.8:1) than on paper (3.5:1).'],
+ ['CHECK','Invented data. The curve and the 5× target are placeholders from your 5× workload goal, not real numbers, and the dot grid is texture only. Real pieces should use the client’s own figures.']
+];
+const ol=document.getElementById('findings');
+for(const [k,t] of F){const li=document.createElement('li');const sp=document.createElement('span');sp.className='k';sp.textContent=k;li.append(sp,document.createTextNode(t));ol.append(li)}
+document.getElementById('replay').addEventListener('click',()=>{for(const el of g.querySelectorAll('.curve,.late,.last')){el.style.animation='none';void el.getBoundingClientRect();el.style.animation=''}});
+}
+</script>
+</body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion department poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Acumen motion brand voice v3, governed by the architecture rules.
+   IDEA (parti): the words are buildings, the motion is the street. Two ink masses shape one negative-space corridor.
+   PICTURE: the corridor climbs in steps from a door on the left to a round plaza top-right; the climb is the growth graph.
+   COLOUR and TYPE: paper, ink, graphite guides, one orange-red signal. Inter knocked out of ink, IBM Plex Mono labels in the street.
+   LAYOUT: enter bottom-left (tight), climb, arrive in the open plaza (release). */
+:root{color-scheme:light dark;--paper:light-dark(#F2F1EC,#111111);--ink:light-dark(#111111,#F2F1EC);--graphite:light-dark(#8A8A87,#7A7A77);--stone:light-dark(#D9D9D6,#1C1C1B);--signal:#E8472B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,56px) max(4vw,14px);display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.poster{background:var(--paper);aspect-ratio:1000/1414;width:100%;overflow:hidden}
+.poster svg{display:block;width:100%;height:100%}
+.t{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.04em}
+.m{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.16em}
+.on-ink{fill:var(--paper)}.on-paper{fill:var(--ink)}.g{fill:var(--graphite)}
+.mass{fill:var(--ink)}
+.guide{stroke:var(--graphite);stroke-width:1;stroke-dasharray:2 6;fill:none}
+.ring{stroke:var(--ink);stroke-width:1;fill:none}
+.s{fill:var(--signal)}
+.open{animation:open 1.6s cubic-bezier(.7,0,.2,1) .3s both}
+@keyframes open{from{transform:translate(-70px,-70px)}to{transform:none}}
+.step{opacity:0;animation:snap .01s linear forwards}
+.last{opacity:0;animation:snap .01s linear 3.2s forwards}
+@keyframes snap{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.open{animation:none}.step,.last{animation:none!important;opacity:1}}
+.notes h1{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.notes p{margin:0 0 14px;max-width:62ch}
+.notes ol{list-style:none;padding:0;margin:0}.notes li{margin:0 0 12px}
+.notes .k{font:500 13px/1.4 "IBM Plex Mono",monospace;display:block}
+.replay{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.08em;min-height:44px;padding:0 18px;background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer;margin:4px 0 20px}
+.replay:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main class="wrap">
+<div class="poster" role="img" aria-label="Poster: two black masses with the words Motion and department knocked out of them. Between them a white corridor climbs in five steps from a doorway at the left edge to a round open plaza at the top right, where one orange-red dot sits. Each step is labelled ×1 to ×5.">
+<svg id="p" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<section class="notes">
+<h1>Test 03: the words are buildings, the motion is the street</h1>
+<p>Designed from a parti first, then every element checked against the architecture rules. The graph is the climb of the street.</p>
+<button class="replay" id="replay" type="button">↺ REPLAY</button>
+<ol id="findings"></ol>
+</section>
+</main>
+<script>
+{
+const svg=document.getElementById('p');
+const L=64,R=936,T=130,B=1290,d=70;
+// stair path: 5 treads, 4 risers, from the left edge door up to the plaza
+const xs=[L,203,342,481,620,760], ys=[1180,975,770,565,360];
+let P=[[xs[0],ys[0]]];for(let i=0;i<5;i++){P.push([xs[i+1],ys[i]]);if(i<4)P.push([xs[i+1],ys[i+1]])}
+const pts=a=>a.map(p=>p.join(' ')).join(' L');
+const upper=`M${L} ${T} L760 ${T} L${pts(P.slice().reverse())} Z`;
+const Q=P.map(([x,y])=>[x+d,y+d]);
+const lower=`M${L} ${ys[0]+d} L${pts(Q)} L${R} ${ys[4]+d} L${R} ${B} L${L} ${B} Z`;
+let steps='';
+for(let i=0;i<5;i++){const x=xs[i]+14,y=ys[i]+d/2+5,dl=(1.9+i*.22).toFixed(2);
+ steps+=`<text class="m on-paper step" style="animation-delay:${dl}s" x="${x}" y="${y}">${i?'':'ENTER · '}×${i+1}</text>`;
+ steps+=`<line class="guide step" style="animation-delay:${dl}s" x1="${xs[i+1]+d}" y1="${ys[i]}" x2="${R+40}" y2="${ys[i]}"/>`}
+const cx=858,cy=245;
+svg.innerHTML=`
+<defs><clipPath id="up"><path d="${upper}"/></clipPath><clipPath id="lo"><path d="${lower}"/></clipPath></defs>
+<text class="m on-paper" x="${L}" y="84">ACUMEN</text>
+<text class="m g" x="${R}" y="84" text-anchor="end">PARTI 03 · 02.12.26</text>
+${steps}
+<path class="mass" d="${upper}"/>
+<text class="t on-ink" x="${L+22}" y="318" font-size="214" clip-path="url(#up)">Motion</text>
+<g class="open"><path class="mass" d="${lower}"/>
+<text class="t on-ink" x="${R-36}" y="${B-48}" font-size="112" text-anchor="end" clip-path="url(#lo)">department</text></g>
+<circle class="ring" cx="${cx}" cy="${cy}" r="62" stroke-dasharray="2 5"/>
+<text class="m on-paper last" x="${cx}" y="${cy-82}" text-anchor="middle">ARRIVAL</text>
+<circle class="s last" cx="${cx}" cy="${cy}" r="11"/>
+<text class="m g" x="${L}" y="1352">AC-MD-003</text>
+<text class="m g" x="${R}" y="1352" text-anchor="end">THE WORK MOVES IN THE SPACE BETWEEN</text>`;
+const F=[
+ ['PARTI','One idea, drawn before anything else: two masses shape one street. Every element was then checked against it, and anything that didn’t say "street" was cut.'],
+ ['MOVE AND DWELL','The words sit in the solid masses, where you dwell. The motion happens in the negative space between them, where you move.'],
+ ['SHAPERS OF SPACE','The masses are deformed to give the street its shape, like a dense old city, not objects floating on a field like v1’s chart.'],
+ ['ARRIVAL','You enter through a door on the left edge, climb a narrow corridor, and arrive in a round plaza. The circle is the only nondirectional shape, so it holds still as the focal point. The signal sits there.'],
+ ['SHAPE DYNAMICS','The corridor is a long rectangle, so it pulls you along. The plaza is a circle, so it stops you.'],
+ ['JUSTIFIED TWICE','The steps are the growth graph (×1 to ×5, one tread per period) and the route through the poster. The guide lines are the chart’s scale and the drafting construction.'],
+ ['MAKE IT REALLY THERE','If it’s about rising, it has to really rise: each riser is about 1.5 times as tall as its tread is long, so it reads as a climb, not a slope.'],
+ ['IMPLIED','There’s no frame, axis or curve. The masses imply the margins, and the street implies the graph.'],
+ ['LESS IS MORE','Two shapes, two words, one dot.'],
+ ['IN MOTION','The lower mass slides away from the upper one to open the street. The step labels then light up one by one, and the signal arrives last.']
+];
+const ol=document.getElementById('findings');
+for(const [k,t] of F){const li=document.createElement('li');const sp=document.createElement('span');sp.className='k';sp.textContent=k;li.append(sp,document.createTextNode(t));ol.append(li)}
+document.getElementById('replay').addEventListener('click',()=>{for(const el of svg.querySelectorAll('.open,.step,.last')){const a=el.style.animationDelay;el.style.animation='none';void el.getBoundingClientRect();el.style.animation='';el.style.animationDelay=a}});
+}
+</script>
+</body></html>
