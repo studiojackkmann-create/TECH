@@ -60,3 +60,16 @@ There are four ways for an agent to control Cinema 4D. They go from "talking to 
 - Alembic animation settings: https://help.maxon.net/c4d/2027/en-us/Content/html/FALEMBICEXPORT-ABCEXPORT_STR_ANIMATION.html
 - Alembic workflow pitfalls: https://novedge.com/blogs/design-news/cinema-4d-tip-cinema-4d-alembic-export-workflow-for-reliable-animation-caches
 - Existing C4D skill: https://unpkg.com/major-ai-skills@2.3.0/skills/cinema-4d/SKILL.md
+
+## Connecting Claude Code to C4D 2027.1 (Maxon's server)
+
+*From Maxon's 2027 help pages (Preferences → MCP → Server / Clients), read 2026-12-03.*
+
+1. Open C4D first. **Edit → Preferences → MCP → Server** → tick **Allow MCP Server**. (Also: Extensions → Mcp_adapter → Start / Stop MCP Server.)
+2. **MCP → Clients** → pick **Claude Code** from the list if present → **Update Selected Client**. If it isn't listed, pick **Other** → **Copy Config** and add it to Claude Code's MCP config yourself.
+3. Fully quit Claude Code (and any background processes), then start it again. C4D must already be running with the server on.
+4. Test: ask "Can you establish a connection to Cinema 4D via its MCP Server?" Expect ~68 tools in groups: Scene & Objects, Parameters, Modeling & Meshes, Material & Nodes, Animation, MoGraph & Layers, Documents & Rendering, Assets & Misc (incl. `exec_python`).
+
+**Rules:** never share or screenshot the Auth Token (Show Token off; Regenerate if leaked). Leave remote connections off. Python access is set in MCP → Security: the export tool will need it on, so turn it on only when building. If the MCP page is missing in Preferences, antivirus blocking Python in C4D is the known cause.
+
+Sources: https://help.maxon.net/c4d/2027/en-us/Content/html/MCPADAPTERPREFS-MCPADAPTERPREFS_GROUP_CLIENTS.html · https://help.maxon.net/c4d/2027/en-us/Content/html/MCPADAPTERPREFS-MCPADAPTERPREFS_GROUP_SERVER.html
