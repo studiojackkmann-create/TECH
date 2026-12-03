@@ -53,3 +53,15 @@ Pick objects, pick a sim preset, press one button: C4D simulates, caches, checks
 ## Sources
 
 See [cinema4d.md](cinema4d.md), Sources section.
+
+## Later: our own fabric simulation tool (JA, 2026-12-03)
+
+JA has a specific fabric look to try in Houdini, and in an ideal world wants to rebuild it as **our own simulation tool that runs anywhere**.
+
+**How Tech would approach it (technical only):**
+1. **JA makes the look in Houdini first.** That's the reference: the setup, the key parameters, and frames to match against.
+2. **Rebuild the effect from public physics, not from Houdini's code.** Houdini's licence restricts reverse engineering the software itself, but the maths behind cloth sim is published and free to use. Position-based dynamics (XPBD), the family of methods behind Houdini's Vellum, is well documented in open papers. Tech writes a solver that matches the look, then compares frames against the Houdini reference.
+3. **Make it portable.** A small standalone solver (Python first, faster language later if needed) that reads a mesh and writes .abc. Then it runs from C4D, Houdini, Blender or the command line.
+4. **Output:** Alembic, through the open-source Alembic library [licence to check before use].
+
+**Level:** idea. Needs JA's fabric reference before any design.
