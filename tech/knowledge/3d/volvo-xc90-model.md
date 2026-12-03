@@ -50,3 +50,30 @@ Done once JA has the file. Nothing here needs Python, except the optional check 
 | 4. Claude Code models it in C4D via MCP from blueprints | Free | Blockout only | Claude Code can set up blueprint planes, block out the volumes and build simple parts. It can't do class-A car surfacing with clean reflections; that's hand-modelling skill |
 
 Checked: Sketchfab search (downloadable filter), free3d (its 2020 XC90 is $129, not free), Volvo media site (0 media kits), image-to-3D comparison (scenario.com).
+
+## Route 2 chosen (JA, 2026-12-03): free older model + update the front
+
+### Free models checked (Sketchfab API + model pages, 2026-12-03)
+
+| Model | Licence | Tris | Verdict |
+|---|---|---|---|
+| [Volvo XC90 MK2 2014, Merc_TV](https://sketchfab.com/3d-models/volvo-xc90-mk2-2014-035ed4cc989b492e9881b8ceeca4960b) | **CC Attribution** (commercial OK with credit) | 513k | **Pick.** Same body generation as the 2025 car. Origin not stated by uploader: small risk it's a game rip |
+| [Volvo XC90 Inscription, Gerda](https://sketchfab.com/3d-models/volvo-xc90-inscription-e91e35e356ea456ca2c682efe36360b2) | "Free Standard", but uploader says it was **ripped from a BeamNG.drive mod** | 489k | **Don't use for client work.** The uploader had no right to license it |
+| [Volvo XC90, Nieve5677](https://sketchfab.com/3d-models/volvo-xc90-8135a6c9c9344079bfaefc9d747e2ceb) | CC Attribution | 352k | Lumpy, untextured, scan-like. Reference only |
+| Photoscanned / lidar / partial scans | CC-BY or NC | — | Scans: not usable as a hero mesh |
+
+Credit line if used: "Volvo XC90 MK2 2014" by Merc_TV (sketchfab.com/szymonpasterczyk), CC BY 4.0.
+
+### Claude Code steps in C4D 2027.1 (via MCP)
+
+1. JA downloads the model as **glTF/GLB** (Sketchfab login needed) and unzips it into the project folder.
+2. Claude Code: new document, save as `XC90_base_v001.c4d`, import the GLB (C4D imports glTF natively).
+3. Clean-up: one root null `XC90`, set units to cm, scale to about 4.95 m long, sit it on Y = 0 facing +Z, name the parts, set wheel pivots at the hubs.
+4. Blueprint planes: front, side and top planes using JA's reference photo plus Volvo press images of the 2025 car, scaled to the model.
+5. Facelift blockout, each on its own layer `FL_2025`:
+   - grille: frame plus a cloner of diagonal slats
+   - headlights: slimmer housing and hammer DRL as a spline sweep
+   - front bumper: new lower intake shape
+   - badge: the new floating circle
+   - wheels: placeholder rims
+6. Hand-off: JA does the final surfacing of grille, lights and bumper (hand-modelling skill), then Redshift materials.
