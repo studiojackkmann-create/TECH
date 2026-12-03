@@ -13,7 +13,7 @@ There are four ways for an agent to control Cinema 4D. They go from "talking to 
 | **3. Python scripts in the app** | Script Manager / plugins using the `c4d` and `maxon` Python modules | Repeatable tools with a button: the sim → .abc tool lives here first | Any modern C4D |
 | **4. Headless: `c4dpy` and Commandline** | `c4dpy` is a Python interpreter that *is* a headless C4D: loads, builds, simulates, saves and exports scenes with no UI. `Commandline` renders without the UI. | Batch jobs: run 50 sim variations overnight, export every one to .abc, render farm style | C4D licence (login on first run). No viewport, no dialogs |
 
-**JA's setup (2026-12-03):** C4D 2026 on Windows, Claude Code installed. Maxon officially supports Claude Desktop; Claude Code is an MCP client too, so it should connect but isn't on Maxon's tested list. kumoproductions/mcp-cinema4d names Claude Code explicitly. If JA's C4D is below 2026.4, Route 2 (kumoproductions, needs 2026.0+) fits.
+**JA's setup (2026-12-03):** C4D 2026.2.0, upgrading to **2027.1.0**, on Windows, Claude Code installed. Maxon officially supports Claude Desktop; Claude Code is an MCP client too, so it should connect but isn't on Maxon's tested list. kumoproductions/mcp-cinema4d names Claude Code explicitly. With 2027.1, Route 1 (Maxon's server, Preferences → MCP) is available, so community servers aren't needed.
 
 **Tech's recommendation (technical only):** Route 1 for live help in the scene, Route 3 to build the tool, Route 4 when the tool needs to run in batches. Route 2 only if JA's C4D is older than 2026.4.
 

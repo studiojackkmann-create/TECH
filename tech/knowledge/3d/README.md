@@ -8,9 +8,9 @@ Answered by JA, 2026-12-03. Unknowns stay [FILL].
 
 | Program | What JA uses it for | Depth (daily / occasional / learning) | Version / renderer / plugins | Notes |
 |---|---|---|---|---|
-| **Cinema 4D** | Work (Acumen) | **Daily driver, 5+ years** | **2026** (point release [FILL]: 2026.4+ has Maxon's MCP server) · renderer [FILL] | First program Tech goes deep on: [cinema4d.md](cinema4d.md) |
+| **Cinema 4D** | Work (Acumen) | **Daily driver, 5+ years** | **2026.2.0, upgrading to 2027.1.0** (JA, 2026-12-03). 2027.1 includes Maxon's MCP server (added in 2026.4) · renderer [FILL] | First program Tech goes deep on: [cinema4d.md](cinema4d.md) |
 | **After Effects** | Work (Acumen) | **Daily driver, 5+ years** | [FILL] | Compositing / finishing stage |
-| **Houdini** | Home only (no work licence) | **Comfortable** (JA, 2026-12-03) | JA wrote "Houdini 2026.2.0" [CHECK: Houdini versions are numbered like 21.0, so this may be the C4D version] · licence type [FILL] | The industry's sim tool; natural receiver of .abc |
+| **Houdini** | Home only (no work licence) | **Comfortable** (JA, 2026-12-03) | JA wrote "Houdini 2026.2.0" [FILL: Houdini version] (the 2026.2.0 JA mentioned was C4D) · licence type [FILL] | The industry's sim tool; natural receiver of .abc |
 
 **Machine:** Windows, with **Claude Code installed** (JA, 2026-12-03). That means Tech can run scripts on JA's PC through a Remote Control session, and Claude Code can connect to C4D's MCP server.
 **Where .abc goes:** into a folder for now. JA is exploring new workflows, so there's no fixed downstream app yet (JA, 2026-12-03).
