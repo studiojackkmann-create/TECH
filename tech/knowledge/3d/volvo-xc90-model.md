@@ -39,3 +39,14 @@ Done once JA has the file. Nothing here needs Python, except the optional check 
 
 - Listings above (read 2026-12-03 via search and the built-in browser)
 - MCP tool groups: [cinema4d.md](cinema4d.md)
+
+## Free routes (JA, 2026-12-03: "it needs to be done for free")
+
+| Route | Cost | Quality for a hero car | Verdict |
+|---|---|---|---|
+| **1. Ask Volvo for official 3D data** via the Acumen account team | Free | Best possible: exact, current facelift | **Try first.** Not guaranteed. Volvo's public media site lists 0 media kits for the 2025 XC90 (checked), so it has to be a direct ask |
+| **2. Free pre-facelift model + update the front** | Free | Good if done by JA | **Fallback.** Sketchfab has free downloadable XC90s (e.g. "Volvo XC90 Inscription", 2017, scans). All are the pre-2025 car; the facelift mainly changed the grille, headlights, front bumper and wheels. Check each model's licence before use (often CC-BY or non-commercial) |
+| 3. Image-to-3D AI (Meshy, Tripo, Hunyuan3D, TRELLIS free tiers) | Free tiers | Poor up close: soft edges, messy triangles, wobbly reflections, fake grille detail | Background or far shots only |
+| 4. Claude Code models it in C4D via MCP from blueprints | Free | Blockout only | Claude Code can set up blueprint planes, block out the volumes and build simple parts. It can't do class-A car surfacing with clean reflections; that's hand-modelling skill |
+
+Checked: Sketchfab search (downloadable filter), free3d (its 2020 XC90 is $129, not free), Volvo media site (0 media kits), image-to-3D comparison (scenario.com).
