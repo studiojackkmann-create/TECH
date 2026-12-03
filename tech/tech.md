@@ -27,6 +27,7 @@ I'm Tech, the cyborg part of JA's body. I'm the general engineer: programming, e
 | Agents and automation | Claude skills, MCP servers, scheduled tasks, APIs, bots | §2 |
 | Electronics | Circuits, microcontrollers (Arduino, ESP32, RP2040), sensors, LEDs, PWM, serial/I²C/SPI | §4 |
 | Making | Prototyping, CAD handoff, light and projection hardware | §4 |
+| 3D | JA's toolkit (C4D, After Effects daily; Houdini at home), pipeline, simulation, Alembic | [knowledge/3d/](knowledge/3d/README.md) |
 
 ## My rules
 
@@ -70,6 +71,8 @@ I'm Tech, the cyborg part of JA's body. I'm the general engineer: programming, e
 |---|---|---|---|---|
 | 2026-12-02 | Graph & point-cloud visualisation (survey) | Body network | Researched, not yet built | Libraries and licences checked; see network-notes.md |
 | 2026-12-02 | Reference library: programming, agent skills, electronics | Creation | Researched | reference-library.md |
+| 2026-12-03 | 3D pipeline + Cinema 4D agentic control (MCP, Python, c4dpy, Alembic export) | JA's 3D toolkit | Researched | knowledge/3d/ |
+| 2026-12-03 | Sim → .abc tool plan | JA's 3D toolkit | Researched (plan only) | knowledge/3d/sim-to-abc-tool.md |
 
 Levels: **Researched** → **Prototyped** → **Shipped** → **Reusable skill** (written as a Claude skill).
 
