@@ -130,7 +130,36 @@ Changes if JA's board is an S3, C3 or combo board.
 - WS2812B, GRB, two 8×32 panels chained → 32 × 16 grid, snaking wiring. ✓
 - Power cap 5 V / 2,500 mA for now; [LIGHT] revises it when JA sends the battery spec. (open)
 
-## 9. Files/
+## 10. The node map/ (the app's opening screen) {JA, 2026-12-08}
+
+> {What's plugged in draws itself.}
+
+Mock: [node-map-mock.html](node-map-mock.html) (open in a browser, press the buttons along the bottom to "plug in" devices) · still: [node-map-mock.png](node-map-mock.png)
+
+**Reading I took:** "the main opening of the screen" = the **app's** first view on the computer. The 296 × 128 e-ink can't host a node editor you drag around, so [SCREEN] shows a small echo of it instead (the {STACK} direction in [screen-ui](../screen-ui/screen-ui.md)). *If you meant the e-ink itself, tell me.*
+
+How it works/
+- **Nodes are devices.** They appear and vanish by themselves: [APP] when USB says `hello`, [LIGHT] from the dock-sense pin, [TOUCH] and [XYZ] from the I2C scan (0x30, 0x31) that re-runs on every plug and unplug.
+- **Two kinds of line.** `//` = physical, drawn automatically, not editable. Blue = **flow**: what drives what. Drag from an output to an input to link, click a link to remove it.
+- **Stacks set the defaults.** When devices appear, the usual links are made for you: 2D `// [LIGHT] // [TOUCH] //` links [TOUCH] 'xz' → [LIGHT] colour (your colour wheel); 3D links [TOUCH] 'xz' → [XYZ] view. The title reads in your own notation.
+- **The map is a file.** It's saved and sent down to [SCREEN] (one of the "temporary files"), so the links keep working with the laptop unplugged.
+- **[SCREEN]'s firmware becomes a small router:** it reads the map and passes each output to the inputs it's linked to.
+
+New messages/
+```
+screen → app   {"t":"attach","dev":"TOUCH","i2c":"0x30"}
+screen → app   {"t":"detach","dev":"TOUCH"}
+app → screen   {"t":"graph","links":[["TOUCH","xz","LIGHT","colour"],["SCREEN","A","LIGHT","colour"]]}
+```
+
+Truths/
+1. **Every flow runs through [SCREEN].** Devices don't talk to each other directly; the map shows logic, not wires. That's fine, and it's what makes the links changeable in software.
+2. **Only devices that announce themselves can appear by themselves.** [TOUCH] and [XYZ] will have chips, so they answer the I2C scan. [LIGHT] has no chip, so the firmware only knows "something powered me on the //". That's [LIGHT] in v0, but it can't tell two kinds of light apart.
+3. **If [LIGHT] becomes a plain eBay panel with no data input**, its node shows as `docked · manual`, with no inputs. The app can't set its colour, and colour/shape features wait. I've asked the [LIGHT] thread which way it's going.
+
+Stack/: the mock is plain SVG and JS, no library. If the real map grows, **Rete.js** (MIT) or **LiteGraph.js** (MIT) are ready-made node editors.
+
+## 11. Files/
 
 ```
 tech/projects/
@@ -138,7 +167,7 @@ tech/projects/
   connection-system/   the //
   screen/              [SCREEN]
   light/               [LIGHT]
-  software/            this project: software.md now; firmware/ and app/ added at ACQUIRE ITEMS
+  software/            this project: software.md, node-map-mock.html/.png; firmware/ and app/ added at ACQUIRE ITEMS
 ```
 
 ---
@@ -147,7 +176,7 @@ tech/projects/
 
 | CONCEPT | AQUIRE ITEMS | FRAME CONCEPT | ASSEMBLE AND SOLDER | FINAL FRAME | FINAL SOLDER |
 |---|---|---|---|---|---|
-| This file | Arduino IDE 2 (or PlatformIO) + Chrome installed | **Bench hello**: e-ink shows `[SCREEN]`, buttons print, one LED strip lights | **Standalone PoC**: docked → buttons cycle a colour palette on [LIGHT], power cap, I2C scan | **App**: paint zones live over USB, `frame` messages | **Saved scenes**: app saves, buttons play them with the laptop gone ({offline comms}) |
+| This file | Arduino IDE 2 (or PlatformIO) + Chrome installed | **Bench hello**: e-ink shows `[SCREEN]`, buttons print, one LED strip lights | **Standalone PoC**: docked → buttons cycle a colour palette on [LIGHT], power cap, I2C scan | **App**: opens on the node map; paint zones live over USB | **Saved scenes**: app saves, buttons play them with the laptop gone ({offline comms}) |
 | JA confirms §2 and sends the parts in §8 | Blink sketch flashed: proves board + cable | | Works on the taped test wiring first | Blocking test under real paper | |
 | | | | | | later: {wifi comms}, then {ADAPTIVE} detection for [TOUCH] / [XYZ] |
 

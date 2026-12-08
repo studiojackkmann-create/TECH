@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[SOFTWARE] node map: mock v0.1</title>
+<style>
+  :root { --ground:#0e0e0d; --line:#3a3a37; --dim:#6d6c66; --text:#ecebe4; --accent:#ff8a3d; --flow:#8fd3ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--ground); color:var(--text);
+    font:13px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace; overflow:hidden; }
+  header { position:absolute; top:0; left:0; right:0; padding:22px 28px; display:flex; justify-content:space-between; align-items:baseline; pointer-events:none; }
+  #stack { font-size:22px; letter-spacing:.04em; }
+  #stack b { color:var(--accent); font-weight:400; }
+  #mode { color:var(--dim); }
+  svg { position:absolute; inset:0; width:100%; height:100%; }
+  .node rect { fill:#161615; stroke:var(--line); stroke-width:1.2; }
+  .node.hub rect { stroke:var(--text); }
+  .node.manual rect { stroke-dasharray:4 4; }
+  .node text.name { fill:var(--text); font-size:15px; letter-spacing:.06em; }
+  .node text.desc { fill:var(--dim); font-size:11px; }
+  .port circle { fill:var(--ground); stroke:var(--dim); stroke-width:1.2; cursor:crosshair; }
+  .port.out circle:hover, .port.in circle:hover { stroke:var(--flow); }
+  .port text { fill:var(--dim); font-size:10.5px; }
+  .phys { stroke:var(--text); stroke-width:2; fill:none; }
+  .phys-label { fill:var(--text); font-size:13px; }
+  .flow { stroke:var(--flow); stroke-width:1.4; fill:none; cursor:pointer; }
+  .flow:hover { stroke:var(--accent); stroke-width:2.2; }
+  .flow.draft { stroke-dasharray:5 4; pointer-events:none; }
+  .enter { animation:enter .45s ease-out; }
+  @keyframes enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  footer { position:absolute; left:0; right:0; bottom:0; padding:18px 28px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; border-top:1px solid #1d1d1b; background:rgba(14,14,13,.92); }
+  footer span { color:var(--dim); margin-right:6px; }
+  button { background:none; border:1px solid var(--line); color:var(--text); font:inherit; padding:7px 12px; cursor:pointer; }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  #log { margin-left:auto; color:var(--dim); max-width:46ch; text-align:right; }
+</style>
+</head>
+<body>
+<header>
+  <div id="stack"></div>
+  <div id="mode">{ADAPTIVE} · mock v0.1 · nothing here talks to hardware</div>
+</header>
+<svg id="map"></svg>
+<footer>
+  <span>simulate plugging in/</span>
+  <button data-dev="APP">APP (USB)</button>
+  <button data-dev="LIGHT">[LIGHT]</button>
+  <button data-dev="TOUCH">[TOUCH]</button>
+  <button data-dev="XYZ">[XYZ]</button>
+  <div id="log">drag from a right-hand port to a left-hand port to link · click a link to remove it</div>
+</footer>
+<script>
+// ---- device catalogue: what each device can send (out) and take (in) ----
+const DEVICES = {
+  SCREEN:{ name:"[SCREEN]", desc:"{hub} esp32 · e-ink", outs:["button A","button B"], ins:["label"], hub:true },
+  APP:   { name:"[APP]",    desc:"{computer} paint · scenes", outs:["colour","frame","scene"], ins:["status"] },
+  LIGHT: { name:"[LIGHT]",  desc:"{light box} 32 × 16 grid", outs:[], ins:["colour","frame","brightness"] },
+  TOUCH: { name:"[TOUCH]",  desc:"{curved-touch-lidar} i2c 0x30", outs:["'xz'","'click'"], ins:[] },
+  XYZ:   { name:"[XYZ]",    desc:"{3D mouse} i2c 0x31", outs:["'xyz'"], ins:["view"] },
+};
+// where each device sits around the hub
+const PLACE = { SCREEN:[0,0], APP:[-1,-0.05], LIGHT:[1,-0.05], TOUCH:[-0.55,0.62], XYZ:[0.55,0.62] };
+// automatic flow links: when both ends exist, the link appears (the "stack" presets)
+const AUTO = [
+  ["SCREEN","button A","LIGHT","colour"],
+  ["APP","frame","LIGHT","frame"],
+  ["TOUCH","'xz'","LIGHT","colour"],      // 2D: xz space as colour wheel
+  ["TOUCH","'click'","SCREEN","label"],
+  ["TOUCH","'xz'","XYZ","view"],          // 3D: move in the space
+];
+
+const svg = document.getElementById("map");
+const NS = "http://www.w3.org/2000/svg";
+let present = new Set(["SCREEN","LIGHT"]);
+let flows = [];           // {a,ao,b,bi,auto}
+let removed = new Set();  // auto links the user deleted
+let fresh = new Set();
+const W = 210, PH = 22;
+
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
+function key(f){ return f.a+"|"+f.ao+"|"+f.b+"|"+f.bi; }
+function log(t){ document.getElementById("log").textContent = t; }
+
+function geom(){
+  const cw = innerWidth, ch = innerHeight - 70;
+  const cx = cw/2, cy = ch*0.42, sx = Math.min(cw*0.34, 420), sy = ch*0.5;
+  const g = {};
+  for(const d of present){
+    const D = DEVICES[d], [px,py] = PLACE[d];
+    const rows = Math.max(D.outs.length, D.ins.length);
+    const h = 58 + rows*PH;
+    g[d] = { x: cx + px*sx - W/2, y: cy + py*sy - h/2, h };
+  }
+  return g;
+}
+function portPos(g, d, name, side){
+  const D = DEVICES[d], list = side==="out"? D.outs : D.ins, i = list.indexOf(name);
+  return [ g[d].x + (side==="out"? W : 0), g[d].y + 58 + i*PH + 4 ];
+}
+function curve(a, b){
+  const dx = Math.max(60, Math.abs(b[0]-a[0])*0.5);
+  return `M${a[0]},${a[1]} C${a[0]+dx},${a[1]} ${b[0]-dx},${b[1]} ${b[0]},${b[1]}`;
+}
+function syncAuto(){
+  flows = flows.filter(f => present.has(f.a) && present.has(f.b));
+  for(const [a,ao,b,bi] of AUTO){
+    const f = {a,ao,b,bi,auto:true};
+    if(present.has(a) && present.has(b) && !removed.has(key(f)) && !flows.some(x=>key(x)===key(f))) flows.push(f);
+  }
+}
+function stackTitle(){
+  const workflow = ["LIGHT","TOUCH","XYZ"].filter(d=>present.has(d)).map(d=>`<b>[${d}]</b>`);
+  const s = workflow.length ? "// " + workflow.join(" // ") + " //" : "[SCREEN] alone";
+  const app = present.has("APP") ? "  ~ APP" : "";
+  document.getElementById("stack").innerHTML = s + app;
+}
+
+function draw(){
+  svg.innerHTML = ""; const g = geom();
+  // physical // links: hub to every docked device (automatic, not editable)
+  for(const d of present){ if(d==="SCREEN") continue;
+    const s = g.SCREEN, t = g[d];
+    const a = [s.x+W/2, s.y+s.h/2], b = [t.x+W/2, t.y+t.h/2];
+    el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:"phys", "stroke-dasharray": d==="APP"?"2 6":"none", opacity:d==="APP"?.45:.25});
+    const m = [(a[0]+b[0])/2,(a[1]+b[1])/2];
+    el("rect",{x:m[0]-16,y:m[1]-10,width:32,height:20,fill:"#0e0e0d"});
+    el("text",{x:m[0],y:m[1]+4,"text-anchor":"middle",class:"phys-label"}).textContent = d==="APP"?"usb":"//";
+  }
+  // flow links
+  for(const f of flows){
+    const p = el("path",{d:curve(portPos(g,f.a,f.ao,"out"), portPos(g,f.b,f.bi,"in")), class:"flow"});
+    p.addEventListener("click",()=>{ flows = flows.filter(x=>x!==f); if(f.auto) removed.add(key(f)); log(`unlinked ${f.a}.${f.ao} → ${f.b}.${f.bi}`); draw(); });
+  }
+  // nodes
+  for(const d of present){
+    const D = DEVICES[d], n = g[d];
+    const grp = el("g",{class:"node"+(D.hub?" hub":"")+(fresh.has(d)?" enter":"")});
+    el("rect",{x:n.x,y:n.y,width:W,height:n.h,rx:2},grp);
+    el("text",{x:n.x+14,y:n.y+24,class:"name"},grp).textContent = D.name;
+    el("text",{x:n.x+14,y:n.y+41,class:"desc"},grp).textContent = D.desc;
+    D.ins.forEach(p=>{ const [x,y]=portPos(g,d,p,"in"); const pg=el("g",{class:"port in"},grp);
+      el("circle",{cx:x,cy:y,r:5,"data-dev":d,"data-port":p,"data-side":"in"},pg);
+      el("text",{x:x+11,y:y+4},pg).textContent=p; });
+    D.outs.forEach(p=>{ const [x,y]=portPos(g,d,p,"out"); const pg=el("g",{class:"port out"},grp);
+      const c=el("circle",{cx:x,cy:y,r:5,"data-dev":d,"data-port":p,"data-side":"out"},pg);
+      el("text",{x:x-11,y:y+4,"text-anchor":"end"},pg).textContent=p;
+      c.addEventListener("mousedown",e=>startDrag(e,d,p,[x,y])); });
+  }
+  fresh.clear(); stackTitle();
+  document.querySelectorAll("footer button").forEach(b=>b.classList.toggle("on", present.has(b.dataset.dev)));
+}
+
+// drag a new flow link
+let draft = null;
+function startDrag(e, d, p, from){
+  e.preventDefault();
+  draft = { d, p, from, path: el("path",{class:"flow draft"}) };
+}
+addEventListener("mousemove",e=>{ if(draft) draft.path.setAttribute("d", curve(draft.from,[e.clientX,e.clientY])); });
+addEventListener("mouseup",e=>{
+  if(!draft) return;
+  const t = document.elementFromPoint(e.clientX,e.clientY);
+  if(t && t.dataset && t.dataset.side==="in" && t.dataset.dev!==draft.d){
+    const f = {a:draft.d, ao:draft.p, b:t.dataset.dev, bi:t.dataset.port, auto:false};
+    if(!flows.some(x=>key(x)===key(f))){ flows.push(f); log(`linked ${f.a}.${f.ao} → ${f.b}.${f.bi}`); }
+  }
+  draft = null; draw();
+});
+
+// simulate plug / unplug (in the real app these come from the device: hello, dock sense, i2c scan)
+document.querySelectorAll("footer button").forEach(b=>b.addEventListener("click",()=>{
+  const d = b.dataset.dev;
+  if(present.has(d)){ present.delete(d); log(`${DEVICES[d].name} removed · its links fold away`); }
+  else { present.add(d); fresh.add(d); log(`${DEVICES[d].name} found · links made from the stack presets`); }
+  syncAuto(); draw();
+}));
+addEventListener("resize",draw);
+syncAuto(); draw();
+</script>
+</body>
+</html>
