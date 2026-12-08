@@ -8,6 +8,9 @@
 
 ---
 
+> **Update 2026-12-08, [LIGHT] v2:** the [LIGHT] thread now recommends a bought, plain USB light pad with its own dimmer (JA: "the [light is just a light box]"). Pin 3 goes unused. The addressable 32 × 16 grid is **option B**, and JA is choosing.
+> **What that means for software:** with a plain pad, the software can't set colour, shapes or brightness on [LIGHT]. The proof of concept shrinks to [SCREEN] status, the buttons, and the node map showing [LIGHT] as `docked · manual`. Everything below about `fill`, `frame`, scenes on the light and the power cap applies **only if JA picks option B**. Nothing else in the plan changes.
+
 ## 1. The whole/
 
 ```
