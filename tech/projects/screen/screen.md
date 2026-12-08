@@ -5,6 +5,8 @@
 *Tech project. Started 2026-12-08 from JA's system write-up. Status: **Concept**. Nothing bought, built or changed.*
 *Sibling projects (separate threads, separate folders): //CONNECTION SYSTEM//, [LIGHT], software.*
 
+> **Update 2026-12-08 (00:47 UTC):** JA now wants [LIGHT] to be "just a light box". [LIGHT]'s recommendation is a bought USB light pad on a battery (v2 in /mnt/project-files/light/light.md). If JA picks that, **Screen no longer drives LEDs**: // pin 3 is unused, the WS2812B section below becomes option B, and Screen's PoC job is to be a standalone readout that docks top left and takes 5 V from pin 1. Light's 2 buttons may be read by Screen over pins 4/5 (I2C). That is waiting on JA. Everything else in this file still holds.
+
 ---
 
 ## 1. What [SCREEN] is
@@ -66,7 +68,7 @@ Stated as needs, not designs. Each sibling owns its own answer.
 - Lock: a printed corner dock at Light's top left (a pocket with a lip, the connector half in the pocket wall, two 10x3 mm disc magnets). Screen drops in and snaps down. **Screen's shell must match the dock.**
 - Screen's extra parts list, from this: 1x 1N5819, 1x 330 ohm, 2x 4.7k, the Screen half of the pogo pair.
 
-**From [LIGHT]**: *agreed 2026-12-08. Source: /mnt/project-files/light/light.md*
+**From [LIGHT]**: *option B, parked pending JA (see update at top). Agreed 2026-12-08. Source: /mnt/project-files/light/light.md*
 - Screen's ESP32 drives Light's LEDs directly over pin 3 (one data pin, about 15 ms per frame).
 - **WS2812B, GRB order, 512 LEDs**: two 8x32 flexible panels chained into a **32 x 16 grid** (320 x 160 mm, 10 mm pitch), serpentine wiring. Firmware maps xz to an LED index.
 - LED power comes from Light's battery and never passes through the plug. Firmware **must** cap it: `FastLED.setMaxPowerInVoltsAndMilliamps(5, 2500)`. Uncapped all-white is 17 to 27 A.
