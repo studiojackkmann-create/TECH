@@ -5,7 +5,12 @@
 *Tech project. Started 2026-12-08 from JA's system write-up. Status: **Concept**. Nothing bought, built or changed.*
 *Sibling projects (separate threads, separate folders): //CONNECTION SYSTEM//, [LIGHT], software.*
 
-> **Update 2026-12-08 (00:47 UTC):** JA now wants [LIGHT] to be "just a light box". [LIGHT]'s recommendation is a bought USB light pad on a battery (v2 in /mnt/project-files/light/light.md). If JA picks that, **Screen no longer drives LEDs**: // pin 3 is unused, the WS2812B section below becomes option B, and Screen's PoC job is to be a standalone readout that docks top left and takes 5 V from pin 1. Light's 2 buttons may be read by Screen over pins 4/5 (I2C). That is waiting on JA. Everything else in this file still holds.
+> **Update 2026-12-08 (11:50 UTC), [LIGHT] v3:** Light is now an A5 **HUB75 P2 64x64 panel with its own ESP32-S3** (v3 in /mnt/project-files/light/light.md). It works standalone as a white light box.
+> - **Screen no longer drives LEDs.** // pin 3 is unused. The 330 ohm on GPIO 13 and the FastLED power cap are no longer needed.
+> - **Screen sends commands over I2C** on // pins 4/5 (Screen is master, Light's S3 is the slave): fill colour, draw shape/frame. Light renders them.
+> - Screen still docks top left and gets 5 V on pin 1.
+> - The WS2812B section below is history (option B), kept for reference.
+> - The command format belongs to the software project. Screen only needs to be the master with pull-ups (already in the GPIO map).
 
 ---
 
