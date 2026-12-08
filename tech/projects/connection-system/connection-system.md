@@ -5,7 +5,9 @@ Light feeds Screen with power; Screen tells Light what to show. The same plug, i
 
 *Tech, 2026-12-08. Status: v0, accepted by the Light thread (PoC panel: 512 WS2812B, 32×16, capped at 2.5 A, see /mnt/project-files/light/light.md). Earlier status: v0 proposal for the proof of concept [SCREEN] // [LIGHT]. Nothing bought or built.*
 
-> **Update 2026-12-08, Light v2:** JA now wants Light to be "just a light box". Light thread recommends a bought USB light pad on a battery (A3 shortlist, 495 × 380 × 5 mm). **The plug is unchanged.** Pins 1–2 still power Screen. **Pin 3 is reserved** (used only if JA picks the programmable option B). The dock clips onto the bought pad. If Light gets JA's 2 buttons, they reach Screen over pins 4–5 through an I²C GPIO expander (e.g. PCF8574 at **0x20**), which needs no chip or firmware inside Light. See /mnt/project-files/light/light.md, v2.
+> **Update 2026-12-08, Light v3 (current):** Light is now an A5 body with a HUB75 P2 64×64 panel (128 × 128 mm, ≤15 W) driven by **its own ESP32-S3**. **The plug is unchanged.** Pins 1–2 power Screen. Pin 3 is reserved. **Pins 4–5 carry Screen's commands over I²C to Light's ESP32-S3, which is a peripheral at address 0x32** (the slot already reserved for a LIGHT chip). Light's buttons wire to its own ESP32, so the PCF8574 / 0x20 idea is dropped. The panel's ~3 A at 5 V stays on Light's battery, off the plug. This supersedes the v2 note below and decision 5 (Screen is no longer the only chip; it is the I²C master). See /mnt/project-files/light/light.md, v3.
+
+> **Superseded. Update 2026-12-08, Light v2:** JA now wants Light to be "just a light box". Light thread recommends a bought USB light pad on a battery (A3 shortlist, 495 × 380 × 5 mm). **The plug is unchanged.** Pins 1–2 still power Screen. **Pin 3 is reserved** (used only if JA picks the programmable option B). The dock clips onto the bought pad. If Light gets JA's 2 buttons, they reach Screen over pins 4–5 through an I²C GPIO expander (e.g. PCF8574 at **0x20**), which needs no chip or firmware inside Light. See /mnt/project-files/light/light.md, v2.
 
 ---
 
@@ -41,7 +43,7 @@ Communicates everything needed/
 | 9 | Back-feed | A Schottky diode (e.g. 1N5819) on Screen's 5V pin, so plugging USB into Screen while docked can't push power back into Light. |
 | 10 | Mechanical | Light gets a printed **corner dock** at its top left: a pocket with a lip that stops Screen sliding, the connector half in the pocket floor, facing up, two 10×3 mm disc magnets. Screen drops in and snaps down. |
 
-| 11 | I²C addresses | Each later device has its own small chip and answers on **one** address: **TOUCH 0x30, XYZ 0x31, future LIGHT chip 0x32, LIGHT button expander 0x20** (if used). Never 0x29 (default for ToF lidar sensors, which stay inside their device). |
+| 11 | I²C addresses | Each later device has its own small chip and answers on **one** address: **TOUCH 0x30, XYZ 0x31, future LIGHT chip 0x32** (LIGHT v3 uses 0x32). Never 0x29 (default for ToF lidar sensors, which stay inside their device). |
 | 12 | I²C speed | 100 kHz default, 400 kHz allowed. |
 | 13 | Power budget on pin 1 | **0.5 A, for Screen only.** TOUCH and XYZ bring their own battery (their specs already list 'charge in'). They never draw from the bus. The pogo pins have no published rating, so I don't stack loads on them. |
 | 14 | Stacks (3 devices) | **Daisy chain.** Every later device has a plug in and a socket out with the same pinout, passed straight through. Light's dock keeps one socket, so the PoC print doesn't change. Pin 3 is for LIGHT only and is ignored by everything else. |
