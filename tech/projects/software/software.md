@@ -45,6 +45,8 @@ Shared with the sibling projects, so all four read JA the same way:
 - Drive [LIGHT] on pin 3: a full colour, or a low-res picture of colour zones.
 - **Cap LED brightness in software** to what [LIGHT]'s battery and wiring can give (§5.3).
 - Scan the I2C pins (4, 5) on boot and list what it finds. Empty in the proof of concept; this is where {ADAPTIVE} starts.
+- I2C rules (// v0 decisions 11–15): known addresses **0x30 = [TOUCH], 0x31 = [XYZ], 0x32 = a future [LIGHT] chip**; 0x29 is never used. Bus at 100 kHz by default, 400 kHz allowed.
+- Hot-plug: **bus recovery** (clock out a stuck bus) and a **re-scan whenever a device appears or disappears**. Pin 3 belongs to [LIGHT] only; later devices daisy-chain all 5 pins and are found by address.
 - Talk to the app over USB when one is plugged in; heartbeat shows `APP CONNECTED` / no app.
 - Store scenes (the "temporary files") in flash, so buttons can play them without the computer.
 
@@ -110,8 +112,8 @@ Later devices add their own messages (`{"t":"touch","x":..,"z":..}`, `{"t":"xyz"
 2. **E-ink panel**: size, colours (black/white, 3-colour, full colour) and the label on its ribbon or driver board.
 3. **Your computer(s)**: Windows, Mac, or both.
 
-### From //CONNECTION SYSTEM/ (agreed v0, nothing more needed now)
-- Pin 3 = LED data, Screen → Light, 3.3 V. Pins 4/5 = I2C, Screen master, 100 kHz. Pins are fixed; changes happen in software. ✓
+### From //CONNECTION SYSTEM/ (agreed v0 + decisions 11–15, nothing more needed now)
+- Pin 3 = LED data, Screen → [LIGHT] only, 3.3 V. Pins 4/5 = I2C, Screen master, 100 kHz (400 allowed), addresses 0x30/0x31/0x32. Pins are fixed; changes happen in software. ✓
 
 ### From [SCREEN]/ (answered 2026-12-08, provisional: assumes a classic ESP32-WROOM-32 DevKit)
 | Signal | GPIO |
