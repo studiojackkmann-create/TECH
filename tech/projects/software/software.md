@@ -1,0 +1,156 @@
+# [SOFTWARE]
+
+> {One language, three ways to deliver it.}
+> The software is a single small message language that every device speaks. {connection comms}, {wifi comms} and {offline comms} are not three systems: they are three ways of carrying the same messages (a cable, the air, a file saved on the device).
+
+*Tech project. Started 2026-12-08 from JA's system write-up. Status: **Concept**. No code written. Nothing gets built until JA has reviewed this (Tech rule 6).*
+*Sibling projects (separate threads, separate folders): [//CONNECTION SYSTEM//](../connection-system/connection-system.md), [SCREEN](../screen/screen.md), [LIGHT]. Notation: [FORMAT.md](../FORMAT.md).*
+
+---
+
+## 1. The whole/
+
+```
+ [COMPUTER APP]  ......USB (later wifi)......  [SCREEN]  //  [LIGHT]
+ paint colours/shapes                          esp32       pin 1-2  5V, GND  (power UP from Light)
+ save scenes                                   e-ink       pin 3    LED data (data DOWN to Light)
+ send temp files                               2 buttons   pin 4-5  I2C      (spare: TOUCH, XYZ)
+```
+
+Two pieces of software and one shared language:
+
+| Piece | Runs on | Job |
+|---|---|---|
+| **Firmware** | the ESP32 inside [SCREEN] (the only chip in the proof of concept) | Drives [LIGHT]'s LEDs on pin 3, shows state on the e-ink, reads the 2 buttons, stores temp files, talks to the app |
+| **App** | your computer | Where you paint colour zones, save scenes and send them down |
+| **The language** | both | A short list of messages: `hello`, `fill`, `frame`, `save`, `play`, `ping` (§6) |
+
+[TOUCH] and [XYZ] are not built now. They join later as new message types and as devices found on the I2C pins, without rewriting what exists.
+
+## 2. Readings I took/
+
+Shared with the sibling projects, so all four read JA the same way:
+
+- **"screen only works connected"** → [SCREEN] runs only when docked on [LIGHT]: it has no battery yet and takes its power from pin 1. (The battery and ON/OFF in [SCREEN]'s full feature list come later.)
+- **The computer is optional in the proof of concept.** Docked, [SCREEN] works on its own with the 2 buttons and a built-in colour palette. Plug the ESP32 board's own USB port into the computer and the app adds painting and saved scenes. That USB port is on the ESP32 board already and is needed anyway to load the firmware.
+- **{offline comms}** → playing back files saved on the device. **{wifi comms}** → the app talks to [SCREEN] over home wifi. **{connection comms}** → USB and the //.
+- **"online / offline features" of the app** → offline = works with no internet (everything the light box needs). Online = only the wifi link to the device for now. No cloud account or internet service is planned.
+- **"120/67.5" panel** → I lean to **120 × 67.5 cm**: "67 strips linked together" only fits side by side if the strips are ~1 cm apart across 67.5 cm. **Asking JA** (the LIGHT thread owns the answer).
+
+## 3. What the software has to do/
+
+### [SCREEN] firmware/
+- On boot (= docking): show `[SCREEN] // [LIGHT]` on the e-ink and light the panel with the last colour.
+- 2 buttons: **A** = next colour or scene, **B** = brightness. Final mapping is JA's call.
+- Drive [LIGHT] on pin 3: a full colour, or a low-res picture of colour zones.
+- **Cap LED brightness in software** to what [LIGHT]'s battery and wiring can give (§5.3).
+- Scan the I2C pins (4, 5) on boot and list what it finds. Empty in the proof of concept; this is where {ADAPTIVE} starts.
+- Talk to the app over USB when one is plugged in; heartbeat shows `APP CONNECTED` / no app.
+- Store scenes (the "temporary files") in flash, so buttons can play them without the computer.
+
+### [COMPUTER APP]/
+- Connect to [SCREEN] with one click.
+- A **grid the shape of the LED panel**: pick a colour, fill zones, rough shapes, or drop in an image that's shrunk to the grid.
+- Live: what you paint appears on [LIGHT] straight away.
+- Save scenes and send them down.
+- Later: update the firmware from the same page ("easily updated").
+
+## 4. The proof of concept/ ([SCREEN] // [LIGHT])
+
+**Done looks like:** dock [SCREEN] on [LIGHT]; the e-ink wakes; press A and the light box goes from warm orange to cool blue under your paper. Plug in the laptop, open the app, paint a blue zone top-left: a soft blue glow appears there. Unplug the laptop and the scene stays, ready on button A.
+
+**In:** colour fill, button palette, e-ink status, power cap, I2C scan, then the app with zones and saved scenes.
+**Out (not blocked, just later):** wifi, [SCREEN] battery, LIDAR, [TOUCH], [XYZ], triggering the iPhone camera mount.
+
+## 5. Truths/ (where it's hard, or won't work as written)
+
+1. **Shapes need addressable LEDs.** The // assumes WS2812/SK6812-type strips. If [LIGHT]'s strips turn out to be plain RGB (4 pins: +12V / R / G / B), the panel can show **one colour at a time**, never shapes, and pin 3 can't drive them.
+2. **Shapes will be soft.** Through a diffuser at ~1–1.7 cm LED spacing, a "shape" is a glowing zone with blurry edges. Good for colour blocking (warm here, cool there), not line detail. That fits the goal of faster blocking, but know it before building.
+3. **A 120 × 67.5 cm panel is a lot of LEDs and power.** At 60 LEDs/m: ~72 × 67 ≈ **4,800 LEDs**. Full white pulls roughly 50–60 mA each, so **~250 A at 5 V**: no portable battery gives that. The firmware will cap brightness (FastLED has a built-in power limit), but the real answer is [LIGHT]'s: fewer LEDs, a bigger supply, or a low cap. LED power never crosses the //, which is right.
+4. **One data line is slow for 4,800 LEDs.** Each addressable LED takes ~30 µs of data, so one line refreshes the whole panel ~7 times a second. Fine for colour blocking (scenes change when you press a button). Not fine for smooth animation on the panel. Faster would need more data lines, and the // has only one.
+5. **E-ink is slow.** [SCREEN] is a readout, not a preview. The live preview is the app and [LIGHT] itself.
+6. **The app won't run in Safari.** My pick is a web page that talks to USB (Web Serial): **Chrome, Edge, and Firefox from version 151**, not Safari. On a Mac, use Chrome.
+7. **The firmware can't yet tell that [LIGHT] is attached.** In the proof of concept it doesn't need to (no power = no [SCREEN]). But with USB plugged in, [SCREEN] runs undocked too. If that matters, [SCREEN] needs one spare ESP32 pin reading pin 1 through a divider. That's a [SCREEN] wiring choice, no change to the //.
+
+## 6. The language/ (first sketch)
+
+One message per line, as JSON: plain readable text, easy to debug by eye. Pixel data travels base64 inside `frame`; if that's ever too slow it becomes binary without renaming anything.
+
+```
+app → screen   {"t":"hello"}
+screen → app   {"t":"hello","dev":"SCREEN","fw":"0.1","mods":["LIGHT"],"i2c":[],"grid":[72,67]}
+app → screen   {"t":"fill","rgb":[255,140,0]}
+app → screen   {"t":"frame","w":72,"h":67,"px":"<base64 rgb>"}
+app → screen   {"t":"save","name":"shot04_warm","frame":{...}}
+app → screen   {"t":"play","name":"shot04_warm"}
+app → screen   {"t":"ping"}                       every 1 s; silence = no app
+screen → app   {"t":"btn","id":"A"}
+screen → app   {"t":"status","bright":40,"scene":"shot04_warm"}
+```
+
+Later devices add their own messages (`{"t":"touch","x":..,"z":..}`, `{"t":"xyz",...}`). The `mods` and `i2c` lists in `hello` are {ADAPTIVE}: [SCREEN] says what's attached, and the app shows only the tools that fit.
+
+## 7. Stack/ (recommended, with licences)
+
+| Piece | Choice | Why | Licence |
+|---|---|---|---|
+| Firmware framework | **Arduino on ESP32**, with Arduino IDE 2 or PlatformIO | Biggest pool of examples for e-ink + LEDs | Arduino-ESP32 core: LGPL-2.1 |
+| E-ink driver | **GxEPD2** | Supports most Waveshare / Good Display panels | **GPL-3.0**: fine for personal use. If the device is ever sold, the firmware must be open-sourced or the driver swapped |
+| LED driver | **FastLED** | Addressable LEDs, built-in power limit | MIT |
+| Messages | **ArduinoJson** | Reads and writes §6 | MIT |
+| Files on device | **LittleFS** (built in) | Stores scenes for {offline comms} | part of ESP32 core |
+| App | **One web page + Web Serial**, kept in this folder | No install, Windows and Mac, HTML/JS, works offline once saved. Can become a desktop app (Tauri) later | ours |
+| Firmware updates | **ESP Web Tools** | Flash the ESP32 from a button on a web page | Apache-2.0 |
+
+## 8. What the software needs/
+
+### From JA/
+1. **ESP32 board**: exact model (a photo is enough). ESP32-S3 has built-in USB and more memory; a classic ESP32 also works.
+2. **E-ink panel**: size, colours (black/white, 3-colour, full colour) and the label on its ribbon or driver board.
+3. **Your computer(s)**: Windows, Mac, or both.
+
+### From //CONNECTION SYSTEM/ (agreed v0, nothing more needed now)
+- Pin 3 = LED data, Screen → Light, 3.3 V. Pins 4/5 = I2C, Screen master, 100 kHz. Pins are fixed; changes happen in software. ✓
+
+### From [SCREEN]/
+- Which ESP32 GPIOs go to the e-ink (6 SPI pins), the 2 buttons, and pin 3 / 4 / 5 of the //.
+- Optional: one GPIO sensing pin 1, if undocked-on-USB should be detected (§5.7).
+
+### From [LIGHT]/
+- LED type, count per strip, and how the strips are chained (snake left-right, or all from one side). The app's grid must match exactly.
+- The maximum current the battery and wiring can safely give, so the firmware cap is set right.
+
+## 9. Files/
+
+```
+tech/projects/
+  FORMAT.md            notation (shared)
+  connection-system/   the //
+  screen/              [SCREEN]
+  light/               [LIGHT]
+  software/            this project: software.md now; firmware/ and app/ added at ACQUIRE ITEMS
+```
+
+---
+
+## STEPS(TBC)
+
+| CONCEPT | AQUIRE ITEMS | FRAME CONCEPT | ASSEMBLE AND SOLDER | FINAL FRAME | FINAL SOLDER |
+|---|---|---|---|---|---|
+| This file | Arduino IDE 2 (or PlatformIO) + Chrome installed | **Bench hello**: e-ink shows `[SCREEN]`, buttons print, one LED strip lights | **Standalone PoC**: docked → buttons cycle a colour palette on [LIGHT], power cap, I2C scan | **App**: paint zones live over USB, `frame` messages | **Saved scenes**: app saves, buttons play them with the laptop gone ({offline comms}) |
+| JA confirms §2 and sends the parts in §8 | Blink sketch flashed: proves board + cable | | Works on the taped test wiring first | Blocking test under real paper | |
+| | | | | | later: {wifi comms}, then {ADAPTIVE} detection for [TOUCH] / [XYZ] |
+
+## Beginning/
+
+**First next action (JA):** send a photo or link of the ESP32 board and the e-ink panel. Every line of code after that depends on those two names.
+
+Then, in order: (1) install Arduino IDE 2, (2) flash a blink test, (3) Tech writes the bench-hello sketch for your exact board and panel.
+
+## Sources
+- Web Serial in Firefox 151: https://hacks.mozilla.org/2026/05/web-serial-support-in-firefox/ · support table: https://caniuse.com/web-serial
+- ESP Web Tools (Apache-2.0): https://github.com/esphome/esp-web-tools
+- GxEPD2 (GPL-3.0): https://github.com/ZinggJM/GxEPD2
+- FastLED (MIT): https://github.com/FastLED/FastLED
+- ArduinoJson (MIT): https://github.com/bblanchon/ArduinoJson
+- WS2812 timing: 24 bits × 1.25 µs ≈ 30 µs per LED (WS2812B datasheet), so 4,800 LEDs ≈ 145 ms per refresh on one line
