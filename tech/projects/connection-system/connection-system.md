@@ -28,7 +28,7 @@ Communicates everything needed/
 
 | # | Decision | Value |
 |---|---|---|
-| 1 | Connector | 5-pin magnetic pogo pair, 0.1" (2.54 mm) pitch. Reference part: Adafruit 5359, right angle, five contacts (~AU$11 a pair at Core Electronics; generic 5-pin magnetic pairs are cheaper on AliExpress). |
+| 1 | Connector | 5-pin magnetic pogo pair, 0.1" (2.54 mm) pitch. Reference part: **Adafruit 5413, straight, five contacts** (changed 2026-12-08 with the Light frame thread: Screen drops straight down, so the pins must face up from the pocket floor and press along their axis). Same family as the right-angle Adafruit 5359 (~AU$11 a pair at Core Electronics; generic 5-pin magnetic pairs are cheaper on AliExpress). |
 | 2 | Pinout, left to right, looking at the Light side | **1 = 5V** · **2 = GND** · **3 = LED** · **4 = SDA** · **5 = SCL** |
 | 3 | Bus voltage | **5 V** from Light to Screen. Screen makes its own 3.3 V with its ESP32 board's regulator. |
 | 4 | Logic level | **3.3 V** on pins 3, 4, 5. |
@@ -37,7 +37,7 @@ Communicates everything needed/
 | 7 | Pins 4–5 'SDA'/'SCL' | I²C, Screen is master, 100 kHz, 4.7 kΩ pull-ups on Screen. **Unused in the PoC**; reserved so TOUCH, XYZ or a future Light chip can join without a new plug. |
 | 8 | LED power | **Never through the connector.** Light's LEDs run from Light's battery directly. The connector only carries Screen's power (well under 1 A). |
 | 9 | Back-feed | A Schottky diode (e.g. 1N5819) on Screen's 5V pin, so plugging USB into Screen while docked can't push power back into Light. |
-| 10 | Mechanical | Light gets a printed **corner dock** at its top left: a pocket with a lip that stops Screen sliding, the connector half in the pocket wall, two 10×3 mm disc magnets. Screen drops in and snaps down. |
+| 10 | Mechanical | Light gets a printed **corner dock** at its top left: a pocket with a lip that stops Screen sliding, the connector half in the pocket floor, facing up, two 10×3 mm disc magnets. Screen drops in and snaps down. |
 
 | 11 | I²C addresses | Each later device has its own small chip and answers on **one** address: **TOUCH 0x30, XYZ 0x31, future LIGHT chip 0x32**. Never 0x29 (default for ToF lidar sensors, which stay inside their device). |
 | 12 | I²C speed | 100 kHz default, 400 kHz allowed. |
@@ -86,6 +86,7 @@ Communicates everything needed/
 
 ## Sources
 
+- [Adafruit 5413, straight, five contacts](https://www.adafruit.com/products/5413)
 - [Adafruit 5359 magnetic connector, 5 pins (Core Electronics listing)](https://core-electronics.com.au/diy-magnetic-connector-right-angle-five-contact-pins.html): 0.1" pitch, magnets repel if reversed, ~AU$11
 - [ESP32 power consumption (JLCPCB)](https://jlcpcb.com/blog/esp32-power-consumption-explained): Wi-Fi TX 240 mA typical, 379 mA peak (WROOM-32E), 500 mA supply recommended
 - [Adafruit: level shifting 3.3 V microcontrollers and NeoPixels](https://learn.adafruit.com/neopixel-levelshifter): 3.3 V data isn't reliable at 5 V; 74AHCT125 / Pixel Shifter
