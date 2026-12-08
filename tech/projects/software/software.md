@@ -130,7 +130,7 @@ Changes if JA's board is an S3, C3 or combo board.
 - WS2812B, GRB, two 8×32 panels chained → 32 × 16 grid, snaking wiring. ✓
 - Power cap 5 V / 2,500 mA for now; [LIGHT] revises it when JA sends the battery spec. (open)
 
-## 10. The node map/ (the app's opening screen) {JA, 2026-12-08}
+## 9. The node map/ (the app's opening screen) {JA, 2026-12-08}
 
 > {What's plugged in draws itself.}
 
@@ -159,7 +159,7 @@ Truths/
 
 Stack/: the mock is plain SVG and JS, no library. If the real map grows, **Rete.js** (MIT) or **LiteGraph.js** (MIT) are ready-made node editors.
 
-## 11. Files/
+## 10. Files/
 
 ```
 tech/projects/
