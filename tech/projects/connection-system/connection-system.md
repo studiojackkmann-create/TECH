@@ -3,7 +3,7 @@
 **One plug for every device: power goes up, data comes down.**
 Light feeds Screen with power; Screen tells Light what to show. The same plug, in the same printed dock, will later take [TOUCH] and [XYZ].
 
-*Tech, 2026-12-08. Status: v0 proposal for the proof of concept [SCREEN] // [LIGHT]. Nothing bought or built.*
+*Tech, 2026-12-08. Status: v0, accepted by the Light thread (PoC panel: 512 WS2812B, 32×16, capped at 2.5 A, see /mnt/project-files/light/light.md). Earlier status: v0 proposal for the proof of concept [SCREEN] // [LIGHT]. Nothing bought or built.*
 
 ---
 
@@ -33,7 +33,7 @@ Communicates everything needed/
 | 3 | Bus voltage | **5 V** from Light to Screen. Screen makes its own 3.3 V with its ESP32 board's regulator. |
 | 4 | Logic level | **3.3 V** on pins 3, 4, 5. |
 | 5 | Who's the brain (PoC) | **Screen's ESP32.** Light has no microcontroller in JA's parts list, so Screen drives Light's LEDs directly down pin 3. |
-| 6 | Pin 3 'LED' | WS2812/SK6812-style addressable LED data, Screen → Light. Light shifts it to 5 V (74AHCT125 or Adafruit Pixel Shifter) at its end. 330 Ω resistor in series on Screen's side. |
+| 6 | Pin 3 'LED' | WS2812/SK6812-style addressable LED data, Screen → Light. Light shifts it to 5 V (74AHCT125 or Adafruit Pixel Shifter) at its end. 330 Ω resistor in series on Screen's side. 10 kΩ pull-down on Light's side so LEDs stay quiet when unplugged (Light, accepted 2026-12-08). |
 | 7 | Pins 4–5 'SDA'/'SCL' | I²C, Screen is master, 100 kHz, 4.7 kΩ pull-ups on Screen. **Unused in the PoC**; reserved so TOUCH, XYZ or a future Light chip can join without a new plug. |
 | 8 | LED power | **Never through the connector.** Light's LEDs run from Light's battery directly. The connector only carries Screen's power (well under 1 A). |
 | 9 | Back-feed | A Schottky diode (e.g. 1N5819) on Screen's 5V pin, so plugging USB into Screen while docked can't push power back into Light. |
