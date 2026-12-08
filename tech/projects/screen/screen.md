@@ -66,8 +66,12 @@ Stated as needs, not designs. Each sibling owns its own answer.
 - Lock: a printed corner dock at Light's top left (a pocket with a lip, the connector half in the pocket wall, two 10x3 mm disc magnets). Screen drops in and snaps down. **Screen's shell must match the dock.**
 - Screen's extra parts list, from this: 1x 1N5819, 1x 330 ohm, 2x 4.7k, the Screen half of the pogo pair.
 
-**From [LIGHT]**
-- What Screen is driving: LED type (addressable strip or plain RGB?), LED count, and its power supply. This decides Screen's firmware and whether 3 wires are enough.
+**From [LIGHT]**: *agreed 2026-12-08. Source: /mnt/project-files/light/light.md*
+- Screen's ESP32 drives Light's LEDs directly over pin 3 (one data pin, about 15 ms per frame).
+- **WS2812B, GRB order, 512 LEDs**: two 8x32 flexible panels chained into a **32 x 16 grid** (320 x 160 mm, 10 mm pitch), serpentine wiring. Firmware maps xz to an LED index.
+- LED power comes from Light's battery and never passes through the plug. Firmware **must** cap it: `FastLED.setMaxPowerInVoltsAndMilliamps(5, 2500)`. Uncapped all-white is 17 to 27 A.
+- Light's side of pin 3: 74AHCT125, 330 ohm, 10k pull-down. *Note: the connection spec also puts a 330 ohm on Screen's side. Two in series is harmless at this length; drop one when the final solder happens.*
+- Full size (120 x 67 at 1 cm, 8,040 LEDs) is parked: needs mains power and parallel outputs.
 
 **From software**
 - PoC firmware lives on Screen's ESP32: read 2 buttons → change mode/colour → draw on e-ink → drive LEDs.
