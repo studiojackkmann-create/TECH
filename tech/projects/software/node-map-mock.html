@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>[SOFTWARE] node map: mock v0.1</title>
+<title>[SOFTWARE] node map: mock v0.2</title>
 <style>
   :root { --ground:#0e0e0d; --line:#3a3a37; --dim:#6d6c66; --text:#ecebe4; --accent:#ff8a3d; --flow:#8fd3ff; }
   * { box-sizing:border-box; }
@@ -38,7 +38,7 @@
 <body>
 <header>
   <div id="stack"></div>
-  <div id="mode">{ADAPTIVE} · mock v0.1 · nothing here talks to hardware</div>
+  <div id="mode">{ADAPTIVE} · mock v0.2 · nothing here talks to hardware</div>
 </header>
 <svg id="map"></svg>
 <footer>
@@ -54,7 +54,7 @@
 const DEVICES = {
   SCREEN:{ name:"[SCREEN]", desc:"{hub} esp32 · e-ink", outs:["button A","button B"], ins:["label"], hub:true },
   APP:   { name:"[APP]",    desc:"{computer} paint · scenes", outs:["colour","frame","scene"], ins:["status"] },
-  LIGHT: { name:"[LIGHT]",  desc:"{light box} 32 × 16 grid", outs:[], ins:["colour","frame","brightness"] },
+  LIGHT: { name:"[LIGHT]",  desc:"{light box} 64 × 64 · i2c 0x32", outs:[], ins:["colour","frame","brightness"] },
   TOUCH: { name:"[TOUCH]",  desc:"{curved-touch-lidar} i2c 0x30", outs:["'xz'","'click'"], ins:[] },
   XYZ:   { name:"[XYZ]",    desc:"{3D mouse} i2c 0x31", outs:["'xyz'"], ins:["view"] },
 };
