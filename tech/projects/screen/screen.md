@@ -1,0 +1,109 @@
+# [SCREEN]
+
+> {The brain you can see.} Screen is the one part that thinks and speaks. Everything else in the system is a body it plugs into.
+
+*Tech project. Started 2026-12-08 from JA's system write-up. Status: **Concept**. Nothing bought, built or changed.*
+*Sibling projects (separate threads, separate folders): //CONNECTION SYSTEM//, [LIGHT], software.*
+
+---
+
+## 1. What [SCREEN] is
+
+{PRODUCT DESCRIPTION}/
+{e-ink esp-32 comms device}
+{HOUSES COMMUNICATION SOFTWARE}
+{connection comms} {wifi comms} {offline comms}
+
+{FEELING}/ {ADAPTIVE}
+
+**Full vision** (JA's feature list)/
+- ON/OFF button
+- Internal battery
+- 'usb out'/ charge in and 'data in/out'
+- 2 buttons
+- 1 LIDAR *(JA wrote "IDAR"; I read it as LIDAR)*
+- Desktop app link/ offline features, online features, temporary files sent to the ESP
+
+**Proof of concept** (what we build first)/
+- Locks onto the **top left of the [LIGHT] tablet**.
+- **Only works connected.** Power comes in through //, so no battery, no on/off, no USB on Screen yet.
+- // in the PoC is an exposed connection poking through the lock, held with electrical tape.
+- Screen's job: be the **brain and readout** for [LIGHT]. It holds the ESP32, shows state on the e-ink, and takes input from the 2 buttons.
+
+### Readings I took (where JA's words could go two ways)
+
+| Question | Reading I took | Why |
+|---|---|---|
+| Is Screen the brain of [LIGHT], or does [LIGHT] have its own chip? | **Screen is the brain.** One ESP32 in the whole PoC. | "Screen only works connected" + "minimum soldering". One chip = one program, fewer parts. |
+| What is "the tablet"? | The [LIGHT] light box (the animator's drawing surface). | Screen "connects to the top left of the tablet". |
+| "LIDAR left or right side, 6, detachable" | Belongs to [TOUCH] later (6 sensors?), not to Screen's PoC. | Unclear. **Asking JA.** |
+| What does Screen's 1 LIDAR do? | Parked for the PoC. | Nothing in the PoC needs it. **Asking JA.** |
+
+---
+
+## 2. Honest limits (facts that shape the design)
+
+1. **E-ink is slow on purpose.** A Waveshare 2.9" black/white panel lists a ~3 s refresh; partial refresh is faster and flicker-free but needs a full refresh every few updates ([Waveshare manual](https://waveshare.com/wiki/2.9inch_e-Paper_Module_Manual)). Three-colour (red/yellow) panels are typically much slower and often have no partial refresh: check which one you have. **So Screen is a readout (mode, colour, shape, status), not a live preview.** Instant feedback has to come from [LIGHT] itself. That fits the system: Screen tells you, Light shows you.
+2. **E-ink keeps its image with no power.** Unplug Screen and the last frame stays. Good: it can show "DISCONNECTED" or the last state as it's pulled off.
+3. **The e-ink uses 6 signal pins + power** (SPI: DIN, CLK, CS, DC, RST, BUSY). Buttons use 2 more. Leaves plenty of ESP32 pins.
+4. **Screen must never carry LED power.** A panel of LEDs can draw amps. Only logic power (a few hundred mA at most) and data cross into Screen. LED power stays inside [LIGHT].
+5. **Tape is fine for a PoC, not for anything that moves.** A taped joint will work on a bench and fail when you snap Screen on and off. Expected; the magnetic // comes later.
+6. **ESP32 gotcha for later:** if any pot/analog input is added, put it on ADC1 pins. ADC2 pins stop reading while WiFi is on ([Adafruit ESP32 FAQ](https://learn.adafruit.com/adafruit-huzzah32-esp32-feather/esp32-faq)).
+
+---
+
+## 3. What [SCREEN] needs from the other projects
+
+Stated as needs, not designs. Each sibling owns its own answer.
+
+**From //CONNECTION SYSTEM//**
+- Power in: one supply line + ground. Screen can take **5 V** (ESP32 board regulates to 3.3 V) or 3.3 V. Budget: ~250 mA peak (WiFi bursts).
+- Data to [LIGHT]: if Screen is the brain (my reading), Screen sends the LED data signal **out** through //. Addressable LEDs (WS2812-type) want a 5 V signal; the ESP32 gives 3.3 V, so a level shifter may be needed on one side. Connection decides where it lives.
+- A "connected" sense: one pin Screen can read to know it's plugged in (or Screen just assumes "powered = connected", which is true in the PoC).
+- Minimum PoC line count: **5V, GND, LED data** (3 wires). Add one more for a future two-way link.
+- Position: top left of the tablet, through the lock.
+
+**From [LIGHT]**
+- What Screen is driving: LED type (addressable strip or plain RGB?), LED count, and its power supply. This decides Screen's firmware and whether 3 wires are enough.
+
+**From software**
+- PoC firmware lives on Screen's ESP32: read 2 buttons → change mode/colour → draw on e-ink → drive LEDs.
+- Later: desktop app sends temporary files (shapes, palettes) to Screen over USB or WiFi. Screen needs a place to store them (ESP32 flash holds a few MB).
+
+---
+
+## 4. Steps for beginning (JA's pipeline, Screen only)
+
+| CONCEPT | AQUIRE ITEMS | FRAME CONCEPT | ASSEMBLE AND SOLDER | FINAL FRAME | FINAL SOLDER |
+|---|---|---|---|---|---|
+| WORDS: mostly done (JA's write-up) | Esp-32 ✓ on hand | Print a rough shell sized to the real e-ink + board | Wire e-ink + 2 buttons to ESP32 | Lock shape that fits the tablet's top left | Neat wiring, // contacts |
+| MOODBOARD: **JA** | E-ink ✓ on hand | Test fit on the tablet's top left corner | Run PoC firmware: buttons change a colour, e-ink shows it | | |
+| SKETCH: **JA** | Buttons ✓ on hand | Hole/slot for // to poke through | Tape // to [LIGHT], drive real LEDs | | |
+| MODEL ROUGH: box around the measured parts | LIDAR ✓ (parked) | | | | |
+| | **Bench test:** each part works on its own | | | | |
+
+Words, moodboard and sketch are creative calls: JA's, never AI's.
+
+**The one next action:** plug the ESP32 into your computer by USB and tell me the name printed on the board (or send a photo of both sides of the ESP32 and the e-ink). With that I write the bench-test code, and the e-ink shows its first words.
+
+### Bench test (inside AQUIRE ITEMS: you only "have" a part once it works)
+1. ESP32 alone: blink its LED from Arduino IDE. Proves board, cable, driver.
+2. E-ink: draw "SCREEN" on it. Proves wiring + library (GxEPD2, GPL-3.0, standard for these panels).
+3. 2 buttons: each press prints to the computer.
+4. Measure the e-ink module and the ESP32 board with calipers → those numbers are the rough model.
+
+---
+
+## 5. What I need from JA
+
+1. **ESP32 board name** (printed on it, or a photo). DevKit, S3, C3 and e-ink-combo boards all wire differently.
+2. **E-ink model**: size and colours (sticker on the back or the listing). Black/white or three-colour changes everything in §2.1.
+3. **LIDAR model**, and what you picture Screen's LIDAR doing.
+4. **What should Screen show** in the PoC? (Your call: mode, current colour, shape name, connection status...)
+
+---
+
+## 6. Later, not now
+- Battery, on/off, USB-C charge/data (full vision): needs a charge board (e.g. TP4056-type for one Li-ion cell) and a power switch. Adds weight and heat inside a printed shell.
+- WiFi/offline split, desktop app link (software project).
+- [TOUCH] + [SCREEN] stack, [XYZ] + [TOUCH].
