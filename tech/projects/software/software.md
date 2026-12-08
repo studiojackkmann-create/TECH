@@ -4,7 +4,7 @@
 > The software is a single small message language that every device speaks. {connection comms}, {wifi comms} and {offline comms} are not three systems: they are three ways of carrying the same messages (a cable, the air, a file saved on the device).
 
 *Tech project. Started 2026-12-08 from JA's system write-up. Status: **Concept**. No code written. Nothing gets built until JA has reviewed this (Tech rule 6).*
-*Sibling projects (separate threads, separate folders): [//CONNECTION SYSTEM//](../connection-system/connection-system.md), [SCREEN](../screen/screen.md), [LIGHT]. Notation: [FORMAT.md](../FORMAT.md).*
+*Sibling projects (separate threads, separate folders): [//CONNECTION SYSTEM//](../connection-system/connection-system.md), [SCREEN](../screen/screen.md), [LIGHT](../../light/light.md). Notation: [FORMAT.md](../FORMAT.md).*
 
 ---
 
@@ -35,7 +35,7 @@ Shared with the sibling projects, so all four read JA the same way:
 - **The computer is optional in the proof of concept.** Docked, [SCREEN] works on its own with the 2 buttons and a built-in colour palette. Plug the ESP32 board's own USB port into the computer and the app adds painting and saved scenes. That USB port is on the ESP32 board already and is needed anyway to load the firmware.
 - **{offline comms}** → playing back files saved on the device. **{wifi comms}** → the app talks to [SCREEN] over home wifi. **{connection comms}** → USB and the //.
 - **"online / offline features" of the app** → offline = works with no internet (everything the light box needs). Online = only the wifi link to the device for now. No cloud account or internet service is planned.
-- **"120/67.5" panel** → I lean to **120 × 67.5 cm**: "67 strips linked together" only fits side by side if the strips are ~1 cm apart across 67.5 cm. **Asking JA** (the LIGHT thread owns the answer).
+- **Panel size** → the proof of concept is **not** the 120/67.5 panel. Per [LIGHT]: two flexible 8×32 WS2812B panels chained = **512 LEDs, a 32 × 16 grid** (320 × 160 mm, 10 mm pitch, GRB order). The full 120/67.5 panel is parked (it needs mains power and parallel outputs).
 
 ## 3. What the software has to do/
 
@@ -65,9 +65,10 @@ Shared with the sibling projects, so all four read JA the same way:
 ## 5. Truths/ (where it's hard, or won't work as written)
 
 1. **Shapes need addressable LEDs.** The // assumes WS2812/SK6812-type strips. If [LIGHT]'s strips turn out to be plain RGB (4 pins: +12V / R / G / B), the panel can show **one colour at a time**, never shapes, and pin 3 can't drive them.
-2. **Shapes will be soft.** Through a diffuser at ~1–1.7 cm LED spacing, a "shape" is a glowing zone with blurry edges. Good for colour blocking (warm here, cool there), not line detail. That fits the goal of faster blocking, but know it before building.
-3. **A 120 × 67.5 cm panel is a lot of LEDs and power.** At 60 LEDs/m: ~72 × 67 ≈ **4,800 LEDs**. Full white pulls roughly 50–60 mA each, so **~250 A at 5 V**: no portable battery gives that. The firmware will cap brightness (FastLED has a built-in power limit), but the real answer is [LIGHT]'s: fewer LEDs, a bigger supply, or a low cap. LED power never crosses the //, which is right.
-4. **One data line is slow for 4,800 LEDs.** Each addressable LED takes ~30 µs of data, so one line refreshes the whole panel ~7 times a second. Fine for colour blocking (scenes change when you press a button). Not fine for smooth animation on the panel. Faster would need more data lines, and the // has only one.
+2. **Shapes will be soft.** Through a diffuser at 10 mm LED spacing on a 32 × 16 grid, a "shape" is a glowing zone with blurry edges. Good for colour blocking (warm here, cool there), not line detail. That fits the goal of faster blocking, but know it before building.
+3. **Power is capped in software.** 512 LEDs at full white could pull ~25–30 A. The firmware caps at **5 V, 2,500 mA** (FastLED's power limit) until [LIGHT] confirms the battery. So full white will look dimmer than the LEDs can go; colours look fine. LED power never crosses the //, which is right.
+4. **One data line is plenty now, not later.** Each LED takes ~30 µs of data: 512 LEDs ≈ 15 ms, so ~60 refreshes a second. The parked 120/67.5 panel (~4,800 LEDs) would drop to ~7 a second and need ~250 A at full white: that's why it's parked.
+4b. **The panels snake.** LED order zig-zags back and forth inside each 8×32 panel, so the firmware maps grid position ('xz') to LED number. The app only ever thinks in a clean 32 × 16 grid.
 5. **E-ink is slow.** [SCREEN] is a readout, not a preview. The live preview is the app and [LIGHT] itself.
 6. **The app won't run in Safari.** My pick is a web page that talks to USB (Web Serial): **Chrome, Edge, and Firefox from version 151**, not Safari. On a Mac, use Chrome.
 7. **The firmware can't yet tell that [LIGHT] is attached.** In the proof of concept it doesn't need to (no power = no [SCREEN]). But with USB plugged in, [SCREEN] runs undocked too. If that matters, [SCREEN] needs one spare ESP32 pin reading pin 1 through a divider. That's a [SCREEN] wiring choice, no change to the //.
@@ -78,9 +79,9 @@ One message per line, as JSON: plain readable text, easy to debug by eye. Pixel 
 
 ```
 app → screen   {"t":"hello"}
-screen → app   {"t":"hello","dev":"SCREEN","fw":"0.1","mods":["LIGHT"],"i2c":[],"grid":[72,67]}
+screen → app   {"t":"hello","dev":"SCREEN","fw":"0.1","mods":["LIGHT"],"i2c":[],"grid":[32,16]}
 app → screen   {"t":"fill","rgb":[255,140,0]}
-app → screen   {"t":"frame","w":72,"h":67,"px":"<base64 rgb>"}
+app → screen   {"t":"frame","w":32,"h":16,"px":"<base64 rgb>"}
 app → screen   {"t":"save","name":"shot04_warm","frame":{...}}
 app → screen   {"t":"play","name":"shot04_warm"}
 app → screen   {"t":"ping"}                       every 1 s; silence = no app
@@ -116,9 +117,9 @@ Later devices add their own messages (`{"t":"touch","x":..,"z":..}`, `{"t":"xyz"
 - Which ESP32 GPIOs go to the e-ink (6 SPI pins), the 2 buttons, and pin 3 / 4 / 5 of the //.
 - Optional: one GPIO sensing pin 1, if undocked-on-USB should be detected (§5.7).
 
-### From [LIGHT]/
-- LED type, count per strip, and how the strips are chained (snake left-right, or all from one side). The app's grid must match exactly.
-- The maximum current the battery and wiring can safely give, so the firmware cap is set right.
+### From [LIGHT]/ (answered 2026-12-08)
+- WS2812B, GRB, two 8×32 panels chained → 32 × 16 grid, snaking wiring. ✓
+- Power cap 5 V / 2,500 mA for now; [LIGHT] revises it when JA sends the battery spec. (open)
 
 ## 9. Files/
 
