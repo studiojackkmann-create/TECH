@@ -39,6 +39,12 @@ Communicates everything needed/
 | 9 | Back-feed | A Schottky diode (e.g. 1N5819) on Screen's 5V pin, so plugging USB into Screen while docked can't push power back into Light. |
 | 10 | Mechanical | Light gets a printed **corner dock** at its top left: a pocket with a lip that stops Screen sliding, the connector half in the pocket wall, two 10×3 mm disc magnets. Screen drops in and snaps down. |
 
+| 11 | I²C addresses | Each later device has its own small chip and answers on **one** address: **TOUCH 0x30, XYZ 0x31, future LIGHT chip 0x32**. Never 0x29 (default for ToF lidar sensors, which stay inside their device). |
+| 12 | I²C speed | 100 kHz default, 400 kHz allowed. |
+| 13 | Power budget on pin 1 | **0.5 A, for Screen only.** TOUCH and XYZ bring their own battery (their specs already list 'charge in'). They never draw from the bus. The pogo pins have no published rating, so I don't stack loads on them. |
+| 14 | Stacks (3 devices) | **Daisy chain.** Every later device has a plug in and a socket out with the same pinout, passed straight through. Light's dock keeps one socket, so the PoC print doesn't change. Pin 3 is for LIGHT only and is ignored by everything else. |
+| 15 | Hot-plug | Firmware does I²C bus recovery (clock out a stuck bus) and re-scans when a device appears or disappears. |
+
 ## Why these choices
 
 - **Power up, data down.** JA wants Screen to "only work connected" at first. The simplest way to make that true is that Screen has no power of its own yet: it wakes when docked.
