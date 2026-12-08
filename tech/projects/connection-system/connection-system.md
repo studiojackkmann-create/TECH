@@ -52,6 +52,7 @@ Communicates everything needed/
 - **3.3 V data to 5 V LEDs is unreliable** without a level shifter (wrong colours, flicker). Adafruit says so directly. Budget the shifter.
 - **Light's battery type is unknown.** A USB power bank gives 5 V straight away. A bare 3.7 V lithium cell needs a 5 V boost board. That's Light's call, but the bus needs 5 V.
 - **Hot-plugging:** pogo pins touch in no fixed order. The series resistor on pin 3 and keeping Screen unpowered until docked cover the PoC. A future version may want a short delay before Screen starts talking.
+- **One LED data line limits refresh at full size.** WS2812 data takes about 30 µs per LED: the 512-LED PoC refreshes about 65 times a second, but a panel of about 4,800 LEDs only manages about 7 (software thread, 2026-12-08). That's fine for blocking. Smooth animation at full size would need more data lines or a chip in Light, which pins 4–5 leave room for.
 - **Wireless (ESP-NOW) could replace the data pins.** I didn't pick it: Light would need its own chip, and JA's notes say "certain parts only work connected".
 
 ## Readings I took (correct me)
