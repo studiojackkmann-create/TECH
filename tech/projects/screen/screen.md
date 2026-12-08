@@ -56,12 +56,15 @@
 
 Stated as needs, not designs. Each sibling owns its own answer.
 
-**From //CONNECTION SYSTEM//**
-- Power in: one supply line + ground. Screen can take **5 V** (ESP32 board regulates to 3.3 V) or 3.3 V. Budget: ~250 mA peak (WiFi bursts).
-- Data to [LIGHT]: if Screen is the brain (my reading), Screen sends the LED data signal **out** through //. Addressable LEDs (WS2812-type) want a 5 V signal; the ESP32 gives 3.3 V, so a level shifter may be needed on one side. Connection decides where it lives.
-- A "connected" sense: one pin Screen can read to know it's plugged in (or Screen just assumes "powered = connected", which is true in the PoC).
-- Minimum PoC line count: **5V, GND, LED data** (3 wires). Add one more for a future two-way link.
-- Position: top left of the tablet, through the lock.
+**From //CONNECTION SYSTEM//**: *agreed v0 (2026-12-08). Source of truth: [connection-system.md](../connection-system/connection-system.md)*
+- 5-pin magnetic pogo pair, 0.1" pitch (reference: Adafruit 5359; its magnets repel if reversed).
+- Pins, left to right looking at Light's side:
+  1. **5V**: Light to Screen, logic power only. Screen adds a **1N5819 Schottky diode** on its 5V input so USB can't back-feed Light.
+  2. **GND**
+  3. **LED data**: Screen to Light, 3.3 V, with a **330 ohm series resistor on Screen's side**. The level shifter sits on Light's side.
+  4. **SDA** and 5. **SCL**: I2C, Screen is master, 100 kHz, **4.7k pull-ups on Screen**. Not used in the PoC.
+- Lock: a printed corner dock at Light's top left (a pocket with a lip, the connector half in the pocket wall, two 10x3 mm disc magnets). Screen drops in and snaps down. **Screen's shell must match the dock.**
+- Screen's extra parts list, from this: 1x 1N5819, 1x 330 ohm, 2x 4.7k, the Screen half of the pogo pair.
 
 **From [LIGHT]**
 - What Screen is driving: LED type (addressable strip or plain RGB?), LED count, and its power supply. This decides Screen's firmware and whether 3 wires are enough.
