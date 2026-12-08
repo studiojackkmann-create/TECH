@@ -71,7 +71,7 @@ Shared with the sibling projects, so all four read JA the same way:
 4b. **The panels snake.** LED order zig-zags back and forth inside each 8×32 panel, so the firmware maps grid position ('xz') to LED number. The app only ever thinks in a clean 32 × 16 grid.
 5. **E-ink is slow.** [SCREEN] is a readout, not a preview. The live preview is the app and [LIGHT] itself.
 6. **The app won't run in Safari.** My pick is a web page that talks to USB (Web Serial): **Chrome, Edge, and Firefox from version 151**, not Safari. On a Mac, use Chrome.
-7. **The firmware can't yet tell that [LIGHT] is attached.** In the proof of concept it doesn't need to (no power = no [SCREEN]). But with USB plugged in, [SCREEN] runs undocked too. If that matters, [SCREEN] needs one spare ESP32 pin reading pin 1 through a divider. That's a [SCREEN] wiring choice, no change to the //.
+7. **Docked or not.** With USB plugged in, [SCREEN] can run undocked. [SCREEN] adds a dock-sense pin (GPIO 35 reading // pin 1), so the firmware knows and the e-ink can say `UNDOCKED`.
 
 ## 6. The language/ (first sketch)
 
@@ -113,9 +113,16 @@ Later devices add their own messages (`{"t":"touch","x":..,"z":..}`, `{"t":"xyz"
 ### From //CONNECTION SYSTEM/ (agreed v0, nothing more needed now)
 - Pin 3 = LED data, Screen → Light, 3.3 V. Pins 4/5 = I2C, Screen master, 100 kHz. Pins are fixed; changes happen in software. ✓
 
-### From [SCREEN]/
-- Which ESP32 GPIOs go to the e-ink (6 SPI pins), the 2 buttons, and pin 3 / 4 / 5 of the //.
-- Optional: one GPIO sensing pin 1, if undocked-on-USB should be detected (§5.7).
+### From [SCREEN]/ (answered 2026-12-08, provisional: assumes a classic ESP32-WROOM-32 DevKit)
+| Signal | GPIO |
+|---|---|
+| e-ink CLK / DIN / CS / DC / RST / BUSY | 18 / 23 / 5 / 17 / 16 / 4 |
+| Button A / B (INPUT_PULLUP, press = LOW) | 32 / 33 |
+| // pin 3 LED data | 13 |
+| // pin 4 SDA / pin 5 SCL | 21 / 22 |
+| Dock sense (// pin 1 via 10k/20k divider, ADC1) | 35: ~3.3 V docked, under ~1 V undocked |
+
+Changes if JA's board is an S3, C3 or combo board.
 
 ### From [LIGHT]/ (answered 2026-12-08)
 - WS2812B, GRB, two 8×32 panels chained → 32 × 16 grid, snaking wiring. ✓
