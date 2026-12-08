@@ -77,6 +77,25 @@ Stated as needs, not designs. Each sibling owns its own answer.
 - PoC firmware lives on Screen's ESP32: read 2 buttons → change mode/colour → draw on e-ink → drive LEDs.
 - Later: desktop app sends temporary files (shapes, palettes) to Screen over USB or WiFi. Screen needs a place to store them (ESP32 flash holds a few MB).
 
+### GPIO map: provisional (assumes a classic ESP32-WROOM-32 DevKit; confirm once JA names the board)
+
+| Use | GPIO | Note |
+|---|---|---|
+| e-ink CLK | 18 | VSPI |
+| e-ink DIN (MOSI) | 23 | VSPI |
+| e-ink CS | 5 | the usual GxEPD2 wiring |
+| e-ink DC | 17 | not free on WROVER boards (PSRAM) |
+| e-ink RST | 16 | not free on WROVER boards (PSRAM) |
+| e-ink BUSY | 4 | |
+| Button A | 32 | INPUT_PULLUP, press = LOW |
+| Button B | 33 | INPUT_PULLUP, press = LOW |
+| // pin 3 LED data | 13 | through 330 ohm |
+| // pin 4 SDA | 21 | 4.7k pull-up to 3.3 V |
+| // pin 5 SCL | 22 | 4.7k pull-up to 3.3 V |
+| Dock sense (// pin 1, 5V) | 35 | input only, ADC1 (works with WiFi). Divider 10k top / 20k bottom: 5 V in gives 3.3 V. Under about 1 V means undocked |
+
+On an S3, C3 or an e-ink combo board, this table changes.
+
 ---
 
 ## 4. Steps for beginning (JA's pipeline, Screen only)
