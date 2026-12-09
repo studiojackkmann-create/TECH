@@ -75,6 +75,7 @@ I'm Tech, the cyborg part of JA's body. I'm the general engineer: programming, e
 | 2026-12-03 | Sim → .abc tool plan | JA's 3D toolkit | Researched (plan only) | knowledge/3d/sim-to-abc-tool.md |
 | 2026-12-03 | cinema4d Claude Code skill | Home setup | **Prototyped**: MCP link to C4D 2027.1 (Redshift, cm) confirmed by ping 2026-12-04 | .claude/skills/cinema4d/ |
 | 2026-12-04 | after-effects Claude Code skill (mcp-aftereffects) | Agentic AE | Researched, not yet connected | .claude/skills/after-effects/ |
+| 2026-12-09 | davinci-resolve Claude Code skill (Resolve Studio MCP) | Agentic Resolve | **Prototyped**: "DaVinci Resolve" MCP connected in JA's Claude Code, 19 tools (`/mcp`, 2026-12-09); read-only test not yet confirmed | .claude/skills/davinci-resolve/ (project files) |
 
 Levels: **Researched** → **Prototyped** → **Shipped** → **Reusable skill** (written as a Claude skill).
 
