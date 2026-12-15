@@ -465,12 +465,156 @@
         {
           "id": "htec",
           "name": "HTEC",
-          "status": "todo",
-          "notes": "Signed, £5,500 upsell (CEO deck). Layer R&D pitches exist in Drive. Start and deadline: [FILL]",
+          "status": "doing",
+          "notes": "Signed, £5,500 upsell (CEO deck). 3D: six levels of an AI stack, L1 Silicon Compute to L6 Business Outcomes. v004 renders started 15 Dec. Deadline: [FILL]",
           "tasks": [],
-          "links": [],
+          "links": [
+            {
+              "label": "HTEC motion folder (04 GFX)",
+              "path": "https://drive.google.com/drive/folders/1IKXguy3onEZbJqLakWUPbhmps227xy5H"
+            },
+            {
+              "label": "HTEC Production Tracker",
+              "path": "https://docs.google.com/spreadsheets/d/1-J5oXi6FVSKOnqaLr_-XPQbpbJBSTzvcAlb-u_DSArY/edit"
+            },
+            {
+              "label": "HTEC motion graphics brief",
+              "path": "https://docs.google.com/document/d/1iTPZm34YuOVOkepljwjjDayOlt_F0iwuJYvEJAlMDXI/edit"
+            },
+            {
+              "label": "Style options (slides)",
+              "path": "https://docs.google.com/presentation/d/1CxLglxSE6wp5g8Cn1a311qL0iE8UBiGvGAC33AfWbCc/edit"
+            }
+          ],
           "visuals": [],
-          "folders": []
+          "folders": [
+            {
+              "id": "rnd",
+              "name": "R&D",
+              "status": "done",
+              "notes": "Style previews, 26–27 Nov. One per level plus the full sequence (FS). The six levels: L1 Silicon Compute, L2 Inference Runtime, L3 Model Orchestration, L4 Domain Knowledge, L5 AI Applications, L6 Business Outcomes. Clicking a link plays it in Drive.",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "R&D folder",
+                  "path": "https://drive.google.com/drive/folders/11XUXWU5BRoMp316ZdyLw-StAciWiU08v"
+                },
+                {
+                  "label": "FS (full sequence) v001",
+                  "path": "https://drive.google.com/file/d/1_HvUrSX0A0i-Y4mvW7i2JsNGQQp8yvhY/view"
+                },
+                {
+                  "label": "FS v002",
+                  "path": "https://drive.google.com/file/d/1E4_OXlGl-WI7VGKtZWNeSRL9Lq3gOmv-/view"
+                },
+                {
+                  "label": "FS v003",
+                  "path": "https://drive.google.com/file/d/1jWysknH-mGq5MVDlUwqRn0repCH6ZUli/view"
+                },
+                {
+                  "label": "FS v004",
+                  "path": "https://drive.google.com/file/d/1qqt_uQZ03eyF39Pi6JkALv3hVdSqolLi/view"
+                },
+                {
+                  "label": "FS v005 (latest)",
+                  "path": "https://drive.google.com/file/d/1pJ5z5uem53PVntIZPxMxsq5XnaCAhrXK/view"
+                },
+                {
+                  "label": "L1 Silicon Compute v006",
+                  "path": "https://drive.google.com/file/d/1qMJdyVWfQp8nfoAp_Lty0UklhdX_f4LY/view"
+                },
+                {
+                  "label": "L2 Inference Runtime v005",
+                  "path": "https://drive.google.com/file/d/1d2R0eoPNwQVwbXTC4p5Z5uUmk4rwO1ce/view"
+                },
+                {
+                  "label": "L3 Model Orchestration v005",
+                  "path": "https://drive.google.com/file/d/1c_RvoCvGVoGwa-Eogs1CzpFdzZQAFw9t/view"
+                },
+                {
+                  "label": "L4 Domain Knowledge v006",
+                  "path": "https://drive.google.com/file/d/1lu25mAlD2E2AtYhx-UJyDmlYhvho-OIr/view"
+                },
+                {
+                  "label": "L4 Domain Knowledge v008 (latest)",
+                  "path": "https://drive.google.com/file/d/1GqJhJ9s-e8geBfkAAFq6xIYWFJ8792yo/view"
+                },
+                {
+                  "label": "L5 AI Applications v006",
+                  "path": "https://drive.google.com/file/d/1FwlwUXY5PAOnB0NflVnetJut0s7NjW5z/view"
+                },
+                {
+                  "label": "L6 Business Outcomes v006",
+                  "path": "https://drive.google.com/file/d/1y29gtrdczX1sSz2Wobuscs_3CYNo7u3-/view"
+                }
+              ],
+              "visuals": []
+            },
+            {
+              "id": "tests",
+              "name": "Tests",
+              "status": "doing",
+              "notes": "Previs camera-move tests (2 Dec) and render tests. No L4 camera test exists. The v003 all-levels render (14 Dec) has the wrong cameras and is marked do not use. v004 renders (L1–L6) started today, 15 Dec, as PNG frames, so there's no v004 video yet.",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "PREVIS folder",
+                  "path": "https://drive.google.com/drive/folders/1IVpjLsW0N5y29s56kReix9h8LjBPlrbR"
+                },
+                {
+                  "label": "RENDERS folder (v003, v004 frames)",
+                  "path": "https://drive.google.com/drive/folders/1qREmyDgUe7SPYIKYduxPVucOjkCk2mhU"
+                },
+                {
+                  "label": "L1 camera move",
+                  "path": "https://drive.google.com/file/d/13BAUpFmMhZVRSWizXeDsu1TUypnArhBI/view"
+                },
+                {
+                  "label": "L1 camera move i3",
+                  "path": "https://drive.google.com/file/d/1Ev7qMWvB-uIfvw26nvK4Qv0-6eZOEm1Y/view"
+                },
+                {
+                  "label": "L2 camera move i1–i2",
+                  "path": "https://drive.google.com/file/d/16BHa3TKkt9LmYMBOvUjWdZqDevrbDrpj/view"
+                },
+                {
+                  "label": "L3 camera move i2–i3",
+                  "path": "https://drive.google.com/file/d/1cxxq6U-axjg0JOq-8df9mpfQ19pB2i_l/view"
+                },
+                {
+                  "label": "L5 camera move i5",
+                  "path": "https://drive.google.com/file/d/1wYC_OpA_xKFi1T3_vh8Xo6cExrJIQdta/view"
+                },
+                {
+                  "label": "L6 camera move i5–i6",
+                  "path": "https://drive.google.com/file/d/1Wcl876OKO4pR99AVVWycrCJOaWoDKBSw/view"
+                },
+                {
+                  "label": "v003 all levels L1–L6: WRONG CAMERAS, do not use",
+                  "path": "https://drive.google.com/file/d/1wRoZ5aoXo_gouFEviGEm-2DTA90Ldwmn/view"
+                }
+              ],
+              "visuals": []
+            },
+            {
+              "id": "exports",
+              "name": "Exports",
+              "status": "todo",
+              "notes": "No exported HTEC video yet: the EXPORT and v003_client_feedback folders hold no video files (checked 15 Dec). Final exports go here once v004 is rendered.",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "EXPORT folder",
+                  "path": "https://drive.google.com/drive/folders/1TemRnDGTYqB-PyBg8nNvUudkHzZquXQz"
+                },
+                {
+                  "label": "v003 client feedback folder",
+                  "path": "https://drive.google.com/drive/folders/15YYjT-mINnt6j2GfviNHLoItFl6JepSK"
+                }
+              ],
+              "visuals": []
+            }
+          ]
         },
         {
           "id": "gpca",
