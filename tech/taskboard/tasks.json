@@ -426,16 +426,170 @@
           "id": "cleversoft",
           "name": "Cleversoft",
           "status": "doing",
-          "notes": "3D. Two Claude Code prompts are ready for Cinema 4D: a controllable spline effect (7 Dec) and three ways to simulate the concept (9 Dec).\nWhether they've been run: not recorded. Value and deadline: [FILL].",
+          "notes": "Made in Germany film for Cleversoft. Shot 8 Dec, now in paper edit, with the 3D line graphics being tested in Cinema 4D.\nWhere it's at (15 Dec): sim A (Program) reached v007 'push' this morning. C (Thread) stopped at v002. B (Swarm) was never built. The comparison scores are still blank, so no direction is picked yet.\nLives on the shared drive under MADE IN GERMANY. Value and deadline: [FILL].",
           "tasks": [],
           "links": [
             {
-              "label": "Cleversoft prompts",
-              "path": "H:\\My Drive\\AI\\cleversoft"
+              "label": "Project folder (Drive)",
+              "path": "https://drive.google.com/drive/folders/1fv2TI4QV9d9gLuxkPKJTlm1vFmJgg4oi"
+            },
+            {
+              "label": "Project folder (G: drive)",
+              "path": "G:\\Shared drives\\02   Projects\\2026\\MADE IN GERMANY\\CLEVERSOFT_DE_REUMIG_PM_20260821"
+            },
+            {
+              "label": "Project schedule",
+              "path": "https://docs.google.com/spreadsheets/d/1fj-Xmt9S02l4WcaR6WZJNM8cjc-pq3GEe7YOUJRccfM/edit"
             }
           ],
-          "visuals": [],
-          "folders": []
+          "visuals": [
+            {
+              "src": "media/cleversoft-a-rs.png",
+              "caption": "Sim A (Program), Redshift preview, frame 186"
+            },
+            {
+              "src": "media/cleversoft-c-thread.png",
+              "caption": "Sim C (Thread), viewport, frame 186"
+            }
+          ],
+          "folders": [
+            {
+              "id": "brief",
+              "name": "Treatment & brief",
+              "status": "done",
+              "notes": "Creative brief v0.8, treatment V1 then V2 (last changed 10 Dec). The client sent feedback on V2.",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "Creative brief v0.8",
+                  "path": "https://drive.google.com/file/d/1dWSuyX1INFabi6ivGH4b6TzA1SYbSyaE/view"
+                },
+                {
+                  "label": "Treatment V2",
+                  "path": "https://docs.google.com/document/d/16M8ngXBJEU3UMbGWHaezjEo_5U4s4VFbB8sgWTtIJSQ/edit"
+                },
+                {
+                  "label": "Treatment V1",
+                  "path": "https://docs.google.com/document/d/1fzDfl_HOQmIdmkxZXzn5nrp799SqlW28vTM54DazPwg/edit"
+                },
+                {
+                  "label": "Client feedback on V2",
+                  "path": "https://drive.google.com/file/d/1E5eV1PNqlKwa4UqCn2GjadCo5P22C1B5/view"
+                }
+              ],
+              "visuals": [],
+              "folders": []
+            },
+            {
+              "id": "shoot",
+              "name": "Shoot & interviews",
+              "status": "done",
+              "notes": "Shot 8 Dec. A-cam and B-cam footage uploaded 10 Dec. Interviews: Florian Clever (founder), Lisa Waldherr, Christian Grohs.",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "08/12 call sheet",
+                  "path": "https://docs.google.com/document/d/1oCLfLmY7671NDVY89JLkxNOCp3pDOWrtotMkx6tHuxc/edit"
+                },
+                {
+                  "label": "Shooting document",
+                  "path": "https://docs.google.com/document/d/14N_SNX0A7xAd95pwGx4z9BFzexyL4DzQW-zKd104GO0/edit"
+                }
+              ],
+              "visuals": [],
+              "folders": []
+            },
+            {
+              "id": "paper-edit",
+              "name": "Paper edit",
+              "status": "doing",
+              "notes": "Transcripts highlighted 10 to 11 Dec. Soundbites and scene breakdown written. Paper edit sheet last changed 11 Dec.",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "Paper edit sheet",
+                  "path": "https://docs.google.com/spreadsheets/d/1PaZi7dhThs2XZDjedZCSPjsvPXtkJMeIyBYRdCQhjcY/edit"
+                },
+                {
+                  "label": "Soundbites and scene breakdown",
+                  "path": "https://drive.google.com/file/d/11t4wL2rwMi0d7zx-ZqRtKLHNL-gV5otM/view"
+                }
+              ],
+              "visuals": [],
+              "folders": []
+            },
+            {
+              "id": "gfx-rnd",
+              "name": "GFX R&D",
+              "status": "done",
+              "notes": "Browser sketches, 27 Nov: turtle fractal, Hilbert to vortex, B-to-A methods, endless redraw. These fed the C4D sims.",
+              "tasks": [],
+              "links": [],
+              "visuals": [],
+              "folders": []
+            },
+            {
+              "id": "sim-trials",
+              "name": "C4D sim trials",
+              "status": "doing",
+              "notes": "A (Program, Python generator): v001 to v003 on 9 Dec, v004 code HUD and v005 infinite on 11 Dec, v006 fractal zoom on 14 Dec, v007 push camera today (15 Dec, 10:45).\nC (Thread, rope): v001 to v002 on 10 Dec.\nB (Swarm): no scene file found.\nThe comparison sheet's scores and recommendation are still 'TBC'.",
+              "tasks": [
+                {
+                  "text": "Pick A, B or C (comparison scores still blank)",
+                  "done": false
+                },
+                {
+                  "text": "Decide whether to build B (Swarm)",
+                  "done": false
+                }
+              ],
+              "links": [
+                {
+                  "label": "CS_SimTrials folder (Drive)",
+                  "path": "https://drive.google.com/drive/folders/1pll5PLGlMkzUt4pzPZ8E_yaFn5UokQT-"
+                },
+                {
+                  "label": "CS_SimTrials (G: drive)",
+                  "path": "G:\\Shared drives\\02   Projects\\2026\\MADE IN GERMANY\\CLEVERSOFT_DE_REUMIG_PM_20260821\\2) POST PRODUCTION\\04 GFX\\SAVES\\CS_SimTrials"
+                },
+                {
+                  "label": "A v007 push folder",
+                  "path": "https://drive.google.com/drive/folders/1Zq5gUEWufdBGc8T2seTn3tCozdkWAO8f"
+                },
+                {
+                  "label": "A v006 fractal folder",
+                  "path": "https://drive.google.com/drive/folders/1QnoVItjOcaAJPP8cCGYk9lZG3wCGWmRC"
+                },
+                {
+                  "label": "Comparison sheet",
+                  "path": "https://drive.google.com/file/d/1k1Ha4S3kUbY6ymX6IkcIwUZBHzZHgTmo/view"
+                },
+                {
+                  "label": "Client notes",
+                  "path": "https://drive.google.com/file/d/1sgHLqD2ZNsvR9Je_liFzxVpsI9XG3yh0/view"
+                },
+                {
+                  "label": "Captures",
+                  "path": "https://drive.google.com/drive/folders/1AtLnK5n8OXRqtanC_eoOPx8va1sUNacS"
+                },
+                {
+                  "label": "Claude Code prompts",
+                  "path": "H:\\My Drive\\AI\\cleversoft"
+                }
+              ],
+              "visuals": [
+                {
+                  "src": "media/cleversoft-a-rs.png",
+                  "caption": "A, Redshift preview f186"
+                },
+                {
+                  "src": "media/cleversoft-c-thread.png",
+                  "caption": "C, viewport f186"
+                }
+              ],
+              "folders": []
+            }
+          ]
         },
         {
           "id": "volvo",
