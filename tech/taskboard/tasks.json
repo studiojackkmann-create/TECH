@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "areas": [
+    {
+      "id": "personal",
+      "name": "Personal",
+      "projects": [
+        {
+          "id": "home",
+          "name": "Home",
+          "status": "todo",
+          "notes": "",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": [
+            { "id": "measure", "name": "Measure", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
+            { "id": "buy-and-find", "name": "Buy and find", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
+            { "id": "build", "name": "Build", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
+            { "id": "shelf", "name": "Shelf", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Work",
+      "projects": [
+        {
+          "id": "deviantart",
+          "name": "DeviantArt",
+          "status": "doing",
+          "notes": "",
+          "tasks": [],
+          "links": [
+            { "label": "Animation package v1", "path": "H:\\My Drive\\AI\\DEVIANT_ANIM_PACKAGE_v1" },
+            { "label": "AE comp build script", "path": "H:\\My Drive\\AI\\DEVIANT_AE_COMP" }
+          ],
+          "visuals": [],
+          "folders": [
+            { "id": "final-clean-up", "name": "Final clean-up", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
+            { "id": "send-off-to-client", "name": "Send off to client", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] }
+          ]
+        },
+        {
+          "id": "made-in-germany",
+          "name": "Made in Germany",
+          "status": "doing",
+          "notes": "",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": [
+            { "id": "thread", "name": "Thread", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
+            { "id": "visuals", "name": "Visuals", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
+            { "id": "nametags", "name": "Nametags", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] }
+          ]
+        }
+      ]
+    }
+  ]
+}
