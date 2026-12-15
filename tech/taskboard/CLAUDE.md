@@ -46,6 +46,7 @@ Rules when editing by hand or as Claude:
 - `status`: `todo`, `doing` or `done`.
 - `links[].path`: a Windows folder or file path (opens in Explorer) or an `https://` URL.
 - `visuals[].src`: `media/<file>` (inside this folder), a full Windows path to an image/video, or an `https://` URL. Images: png, jpg, gif, webp, svg. Video: mp4, webm, mov.
+- **Watch panel:** links that are Google Drive files (`drive.google.com/file/d/...`), Drive folders, or local video files show in a player at the top of the right-hand panel, so JA can watch footage without leaving the app. Link the actual video files (Drive file URLs) when you want them watchable. Local folder links get a "Find videos in linked folders" button (lists mp4/mov/webm/m4v, 3 levels deep).
 - Keep it valid JSON (escape backslashes in paths: `H:\\My Drive`). The app saves with 2-space indents.
 - Don't invent tasks for JA. Add what JA says; ask if unsure.
 
@@ -54,7 +55,7 @@ Rules when editing by hand or as Claude:
 | File | What |
 |---|---|
 | `TaskBoard.bat` | Launcher |
-| `server.ps1` | Local server (localhost only, port 8787). Reads/writes `tasks.json`, serves images, opens folders in Explorer. |
+| `server.ps1` | Local server (localhost only, port 8787). Reads/writes `tasks.json`, serves images, streams local videos (HTTP Range), lists videos in a folder (`/api/videos`), opens folders in Explorer. |
 | `index.html` | The app (one file, no dependencies) |
 | `tasks.json` | The data |
 | `TASKS.md` | Generated readable copy |

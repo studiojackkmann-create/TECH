@@ -87,6 +87,7 @@
   .status button.on.doing { border-color: var(--accent); color: var(--accent); }
   .status button.on.done { border-color: var(--done); color: var(--done); }
   .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+  .cols > * { min-width: 0; }
   @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
   section h3 { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
     margin: 0 0 10px; display: flex; justify-content: space-between; }
@@ -119,6 +120,22 @@
   .drop { border: 1px dashed var(--line); border-radius: 8px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
   .drop.over { border-color: var(--accent); color: var(--text); }
 
+  .watch { margin-bottom: 26px; }
+  .watch .wbar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .watch .wbar .now { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .watch .wbar button { color: var(--muted); font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
+  .watch .wbar button:hover { color: var(--text); border-color: var(--muted); }
+  .player { width: min(100%, calc(62vh * 16 / 9)); aspect-ratio: 16/9; background: #000; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .player iframe, .player video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+  .player .msg { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; padding: 20px; text-align: center; }
+  .clips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .clip { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); background: var(--panel); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .clip:hover { color: var(--text); border-color: var(--muted); }
+  .clip.on { color: var(--text); border-color: var(--accent); }
+  .clip .k { margin-right: 6px; opacity: .7; }
+  .link .ext { color: var(--muted); padding: 0 6px; opacity: 0; }
+  .link:hover .ext { opacity: 1; }
+  .link .ext:hover { color: var(--accent); }
   .lightbox { position: fixed; inset: 0; background: #000e; display: flex; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
   .lightbox img, .lightbox video { max-width: 92vw; max-height: 92vh; }
   .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel2);
@@ -158,7 +175,7 @@ function h(tag, attrs, ...kids) {
 }
 const slug = s => (s || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 function uniqueId(name, list) { let b = slug(name), id = b, n = 2; while (list.some(x => x.id === id)) id = `${b}-${n++}`; return id; }
-const isVideo = s => /\.(mp4|webm|mov)$/i.test(s);
+const isVideo = s => /\.(mp4|webm|mov|m4v)$/i.test(s);
 function srcOf(s) {
   if (/^(https?:|data:)/i.test(s)) return s;
   if (/^media\//i.test(s)) return '/' + s.split('/').map(encodeURIComponent).join('/');
@@ -172,6 +189,70 @@ function counts(node) {
   return { done: all.filter(t => t.done).length, total: all.length };
 }
 function firstVisual(p) { const v = [...(p.visuals || []), ...(p.folders || []).flatMap(f => f.visuals || [])].find(v => !isVideo(v.src)); return v && v.src; }
+
+/* ---------- footage ---------- */
+// Anything that can be watched in the right-hand panel: Drive files (video, PDF, image previews),
+// Drive folders (browsable grid), local video files, and video visuals.
+let watching = {};   // node key -> clip key being shown
+let scanned = {};    // node key -> videos found in linked local folders (not saved)
+const nodeKey = (p, n) => p.id + '/' + (n === p ? '_' : n.id);
+const isLocalFolder = s => /^([a-z]:[\\/]|\\\\|\/)/i.test(s) && !/\.[a-z0-9]{2,5}$/i.test(s);
+function clipOf(path, label) {
+  const fm = path.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (fm) return { key: path, label, kind: 'drive', src: `https://drive.google.com/file/d/${fm[1]}/preview`, open: path };
+  const dm = path.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/);
+  if (dm) return { key: path, label, kind: 'folder', src: `https://drive.google.com/embeddedfolderview?id=${dm[1]}#grid`, open: path };
+  if (isVideo(path)) return { key: path, label, kind: 'video', src: srcOf(path), open: path };
+  return null;
+}
+function clipsOf(p, n) {
+  const out = [], seen = new Set();
+  const add = c => { if (c && !seen.has(c.key)) { seen.add(c.key); out.push(c); } };
+  const from = (node, prefix) => {
+    node.links.forEach(l => add(clipOf(l.path, prefix + (l.label || l.path.split(/[\\/]/).filter(Boolean).pop()))));
+    node.visuals.filter(v => isVideo(v.src)).forEach(v => add(clipOf(v.src, prefix + (v.caption || v.src.split(/[\\/]/).pop()))));
+    (scanned[nodeKey(p, node)] || []).forEach(v => add(clipOf(v.path, prefix + v.rel)));
+  };
+  from(n, '');
+  if (n === p) p.folders.forEach(f => from(f, f.name + ' · '));
+  // Things to watch first, folder browsers last.
+  return [...out.filter(c => c.kind !== 'folder'), ...out.filter(c => c.kind === 'folder')];
+}
+function renderWatch(p, n) {
+  const clips = clipsOf(p, n);
+  const folders = [n, ...(n === p ? p.folders : [])].flatMap(x => x.links.filter(l => isLocalFolder(l.path)).map(l => ({ node: x, path: l.path })));
+  if (!clips.length && !folders.length) return null;
+  const k = nodeKey(p, n);
+  const cur = clips.find(c => c.key === watching[k]) || clips[0];
+  let player;
+  if (!cur) player = h('div', { class: 'player' }, h('div', { class: 'msg' }, 'No footage linked yet. Find videos in the linked folders, or add a Drive or video link below.'));
+  else player = h('div', { class: 'player', 'data-key': cur.key },
+    cur.kind === 'video' ? h('video', { src: cur.src, controls: true, preload: 'metadata' })
+                         : h('iframe', { src: cur.src, allow: 'autoplay; fullscreen', allowfullscreen: true }));
+  const scan = async btn => {
+    btn.textContent = 'Looking…';
+    let total = 0;
+    for (const { node, path } of folders) {
+      try {
+        const r = await fetch('/api/videos?path=' + encodeURIComponent(path), { cache: 'no-store' });
+        if (!r.ok) continue;
+        const found = await r.json();
+        const nk = nodeKey(p, node);
+        scanned[nk] = [...(scanned[nk] || []), ...found.filter(v => !(scanned[nk] || []).some(o => o.path === v.path))];
+        total += found.length;
+      } catch (e) {}
+    }
+    toast(total ? `Found ${total} video${total === 1 ? '' : 's'}` : 'No videos in the linked folders');
+    render();
+  };
+  const bar = h('div', { class: 'wbar' },
+    h('span', { class: 'now' }, cur ? cur.label : ''),
+    folders.length ? h('button', { title: 'Look for video files in the folders linked here', onclick: e => scan(e.target) }, 'Find videos in linked folders') : null,
+    cur ? h('button', { title: 'Open in Drive or Explorer', onclick: () => openPath(cur.open) }, 'Open ↗') : null);
+  const list = h('div', { class: 'clips' }, ...clips.map(c => h('div', { class: `clip${c === cur ? ' on' : ''}`, title: c.label,
+    onclick: () => { watching[k] = c.key; render(); } }, h('span', { class: 'k' }, c.kind === 'folder' ? '▦' : '▶'), c.label)));
+  return h('section', { class: 'watch' }, h('h3', {}, 'Watch'), bar, player, clips.length > 1 ? list : null);
+}
 
 /* ---------- data in/out ---------- */
 async function load() {
@@ -258,7 +339,15 @@ function render() {
   let proj = main.querySelector('.project');
   if (!proj || proj.dataset.p !== p.id) { proj = h('div', { class: 'project', 'data-p': p.id }); main.replaceChildren(proj); }
   const scroll = proj.querySelector('.folders')?.scrollTop || 0;
-  proj.replaceChildren(renderFolders(p, f), h('div', { class: 'detail' }, f ? renderDetail(p, f) : ''));
+  const oldPlayer = proj.querySelector('.player[data-key]');
+  const kids = [renderFolders(p, f), h('div', { class: 'detail' }, f ? renderDetail(p, f) : '')];
+  // Same clip still showing: move the live player across so playback doesn't restart.
+  const newPlayer = kids[1].querySelector('.player[data-key]');
+  if (oldPlayer && newPlayer && oldPlayer.dataset.key === newPlayer.dataset.key && newPlayer.parentNode.moveBefore) {
+    proj.append(...kids);
+    try { newPlayer.parentNode.moveBefore(oldPlayer, newPlayer); newPlayer.remove(); } catch (e) {}
+  }
+  proj.replaceChildren(...kids);
   proj.querySelector('.folders').scrollTop = scroll;
   requestAnimationFrame(() => proj.classList.toggle('split', !!(route.f && f)));
 }
@@ -334,11 +423,13 @@ function renderDetail(p, n) {
   // Links
   const links = h('div', {});
   if (!n.links.length) links.append(h('div', { class: 'empty' }, 'No links yet. Paste a folder, file or web address below.'));
-  n.links.forEach((l, i) => links.append(h('div', { class: 'link', title: 'Open', onclick: () => openPath(l.path) },
-    h('span', { class: 'ico' }, /^https?:/i.test(l.path) ? '↗' : /\.[a-z0-9]{2,5}$/i.test(l.path) ? '▤' : '▸'),
+  n.links.forEach((l, i) => { const c = clipOf(l.path, ''); links.append(h('div', { class: 'link', title: c ? 'Show on the right' : 'Open',
+    onclick: () => { if (!c) return openPath(l.path); watching[nodeKey(p, n)] = c.key; render(); document.querySelector('.watch')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
+    h('span', { class: 'ico' }, c ? (c.kind === 'folder' ? '▦' : '▶') : /^https?:/i.test(l.path) ? '↗' : /\.[a-z0-9]{2,5}$/i.test(l.path) ? '▤' : '▸'),
     h('span', { class: 'lbl' }, l.label || l.path.split(/[\\/]/).filter(Boolean).pop()),
     h('span', { class: 'pth' }, l.path),
-    h('button', { class: 'x', title: 'Remove', onclick: e => { e.stopPropagation(); n.links.splice(i, 1); save(); render(); } }, '✕'))));
+    c ? h('button', { class: 'ext', title: 'Open in Drive or Explorer', onclick: e => { e.stopPropagation(); openPath(l.path); } }, '↗') : null,
+    h('button', { class: 'x', title: 'Remove', onclick: e => { e.stopPropagation(); n.links.splice(i, 1); save(); render(); } }, '✕'))); });
   const linkPath = h('input', { placeholder: 'H:\\My Drive\\… or https://…' });
   const linkLbl = h('input', { placeholder: 'Label (optional)', style: 'flex:0 0 34%' });
   const addLink = () => { const path = linkPath.value.trim().replace(/^"|"$/g, ''); if (!path) return; n.links.push({ label: linkLbl.value.trim(), path }); save(); render(); };
@@ -370,6 +461,7 @@ function renderDetail(p, n) {
 
   const wrap = h('div', { class: 'd-wrap' },
     h('div', { class: 'd-title' }, h('span', { class: `dot ${n.status}` }), title), status,
+    renderWatch(p, n),
     h('div', { class: 'cols' },
       h('div', {},
         h('section', {}, h('h3', {}, 'Tasks'), tasks, h('div', { class: 'row' }, taskIn)),
