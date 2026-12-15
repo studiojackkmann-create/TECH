@@ -14,11 +14,95 @@
           "links": [],
           "visuals": [],
           "folders": [
-            { "id": "measure", "name": "Measure", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
-            { "id": "buy-and-find", "name": "Buy and find", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
-            { "id": "build", "name": "Build", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
-            { "id": "shelf", "name": "Shelf", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] }
+            {
+              "id": "measure",
+              "name": "Measure",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "buy-and-find",
+              "name": "Buy and find",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "build",
+              "name": "Build",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "shelf",
+              "name": "Shelf",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "ceiling-hole-cover",
+              "name": "Ceiling hole cover",
+              "status": "doing",
+              "notes": "3D-printed cover for the ceiling hole (20 mm thick ceiling), 13 Dec. v1 slots in; v2 has a print-in-place geared expanding mechanism, plus an optional face cap. Files are .3mf for the A1 mini. Printed yet? [FILL]",
+              "tasks": [],
+              "links": [],
+              "visuals": [
+                {
+                  "src": "media/ceiling-cover-preview.png",
+                  "caption": ""
+                }
+              ]
+            }
           ]
+        },
+        {
+          "id": "money-feet",
+          "name": "Money (Feet)",
+          "status": "todo",
+          "notes": "Take-home £2,000, rent £900, £1,100 left. Plan (1 Dec): savings leave first on the day after payday, £200 regular saver + £100 goals, a weekly allowance to a separate spending card. Plan only; nothing opened or moved.\nNext home: move in with friends at £700 rent (saves £200/month). Date: [FILL]",
+          "tasks": [
+            {
+              "text": "Pick a spending card: Monzo or Revolut",
+              "done": false
+            },
+            {
+              "text": "Upload a 3–6 month Nationwide CSV so Feet can find your subscriptions",
+              "done": false
+            },
+            {
+              "text": "Set the amount above which purchases go to Feet first",
+              "done": false
+            }
+          ],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "boss-system",
+          "name": "BOSS system",
+          "status": "doing",
+          "notes": "Telegram bridge isn't set up yet, so BOSS can't message you there. Several part files still have [FILL] gaps.",
+          "tasks": [],
+          "links": [
+            {
+              "label": "HEAD LEADER folder",
+              "path": "H:\\My Drive\\AI\\HEAD   LEADER"
+            }
+          ],
+          "visuals": [],
+          "folders": []
         }
       ]
     },
@@ -30,33 +114,707 @@
           "id": "deviantart",
           "name": "DeviantArt",
           "status": "doing",
-          "notes": "",
+          "notes": "Avatar interview film: 5 drawn characters (Zed > Zi > Vex > Megan > Zelda) morph over a live-action interview. £5,500 upsell (CEO deck).\nColour pass is scheduled for 18 Dec (Zed cut-out thread, 10 Dec).\nToday (15 Dec) a Claude session on your PC is running the Kling skeleton > linework > colour trial.",
           "tasks": [],
           "links": [
-            { "label": "Animation package v1", "path": "H:\\My Drive\\AI\\DEVIANT_ANIM_PACKAGE_v1" },
-            { "label": "AE comp build script", "path": "H:\\My Drive\\AI\\DEVIANT_AE_COMP" }
+            {
+              "label": "04 GFX (main project folder)",
+              "path": "I:\\DEVIANT ART_UK_CREW_P_20261019\\04 GFX"
+            },
+            {
+              "label": "Animation package v1",
+              "path": "H:\\My Drive\\AI\\DEVIANT_ANIM_PACKAGE_v1"
+            },
+            {
+              "label": "AE comp build script",
+              "path": "H:\\My Drive\\AI\\DEVIANT_AE_COMP"
+            },
+            {
+              "label": "Zi pose pack for Kling",
+              "path": "H:\\My Drive\\AI\\ZI_POSE_PACK"
+            },
+            {
+              "label": "Team clip sheet",
+              "path": "https://docs.google.com/spreadsheets/d/1qJAPcYeyK7UmKA1qHn7SNqrKlleW9fzkKicQH-ZgDdw/edit"
+            },
+            {
+              "label": "Kling plan (skeleton > linework > colour)",
+              "path": "https://claude.ai/code/artifact/d7ab8d7e-3166-48e0-8949-74f568c056c8"
+            }
           ],
-          "visuals": [],
+          "visuals": [
+            {
+              "src": "media/deviantart-grid.jpg",
+              "caption": ""
+            }
+          ],
           "folders": [
-            { "id": "final-clean-up", "name": "Final clean-up", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
-            { "id": "send-off-to-client", "name": "Send off to client", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] }
+            {
+              "id": "final-clean-up",
+              "name": "Final clean-up",
+              "status": "doing",
+              "notes": "Open items from the package v2 handover (9 Dec).",
+              "tasks": [
+                {
+                  "text": "Build clean plates for the Zi > Vex and Vex > Megan close-ups (she still shows under the lines)",
+                  "done": false
+                },
+                {
+                  "text": "Decide: switch on the Zed > Zi morph? It lands on the same frames as the 2.1 mannequin",
+                  "done": false
+                },
+                {
+                  "text": "Decide: make a Zelda > Zed morph? None exists yet",
+                  "done": false
+                }
+              ],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "edit-and-voiceover",
+              "name": "Edit and voiceover",
+              "status": "todo",
+              "notes": "Package v2 is in 04 GFX. To build it into the Resolve timeline, paste into Claude Code on your PC:\nRead `I:\\DEVIANT ART_UK_CREW_P_20261019\\04 GFX\\PROMPT_DEVIANT_ANIM_v2.md` and follow it.\nWhether that has been run yet: not recorded.\nThe \"Cut DeviantArt clips and voiceover\" thread is waiting on your voiceover answers and a go (since 9 Dec).",
+              "tasks": [
+                {
+                  "text": "Run PROMPT_DEVIANT_ANIM_v2 in Claude Code (if not done)",
+                  "done": false
+                },
+                {
+                  "text": "Answer the voiceover questions in the 'Cut DeviantArt clips and voiceover' thread",
+                  "done": false
+                }
+              ],
+              "links": [
+                {
+                  "label": "04 GFX",
+                  "path": "I:\\DEVIANT ART_UK_CREW_P_20261019\\04 GFX"
+                }
+              ],
+              "visuals": []
+            },
+            {
+              "id": "kling-colour-pipeline",
+              "name": "Kling colour pipeline",
+              "status": "doing",
+              "notes": "Your idea (15 Dec): use the new Kling model to go skeleton > linework in the artists' style > colour. Plan is ready for review; a PC session is running it now.",
+              "tasks": [
+                {
+                  "text": "Review the Kling plan and the first results",
+                  "done": false
+                }
+              ],
+              "links": [
+                {
+                  "label": "Kling plan",
+                  "path": "https://claude.ai/code/artifact/d7ab8d7e-3166-48e0-8949-74f568c056c8"
+                },
+                {
+                  "label": "Zi pose pack",
+                  "path": "H:\\My Drive\\AI\\ZI_POSE_PACK"
+                }
+              ],
+              "visuals": [
+                {
+                  "src": "media/vex-lines-black.jpg",
+                  "caption": ""
+                },
+                {
+                  "src": "media/zed-colour-cutouts.jpg",
+                  "caption": ""
+                }
+              ]
+            },
+            {
+              "id": "colour",
+              "name": "Colour",
+              "status": "todo",
+              "notes": "Scheduled for 18 Dec. Zed colour cut-outs (4 PNGs) were made 10 Dec from the R&D slide.",
+              "tasks": [
+                {
+                  "text": "Answer: which 'b-cam of Zed' did you mean? (card waiting since 10 Dec)",
+                  "done": false
+                }
+              ],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "send-off-to-client",
+              "name": "Send off to client",
+              "status": "todo",
+              "notes": "Delivery date: [FILL]",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            }
           ]
         },
         {
           "id": "made-in-germany",
           "name": "Made in Germany",
           "status": "doing",
-          "notes": "",
+          "notes": "Logo animation delivered, 3D piece in production (CEO deck). Value: [FILL] (missing from the CEO deck).\nBlack-text version of the logo sting made 11 Dec.",
+          "tasks": [],
+          "links": [],
+          "visuals": [
+            {
+              "src": "media/mig-black-sting.png",
+              "caption": ""
+            }
+          ],
+          "folders": [
+            {
+              "id": "thread",
+              "name": "Thread",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "visuals",
+              "name": "Visuals",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "nametags",
+              "name": "Nametags",
+              "status": "todo",
+              "notes": "",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "logo-sting",
+              "name": "Logo sting",
+              "status": "done",
+              "notes": "White and black-text versions exist (black made 11 Dec). Files were sent in the project; their place on your PC: [FILL].",
+              "tasks": [],
+              "links": [],
+              "visuals": [
+                {
+                  "src": "media/mig-black-sting.png",
+                  "caption": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "davos-set-wef",
+          "name": "Davos set (WEF)",
+          "status": "doing",
+          "notes": "Fold-out mountain set for the Davos interviews. WEF runs 18–22 Jan 2027. Swiss workshops close about 24 Dec – 5 Jan.\nCurrent design: v5 minimal fins and ribs (your call, 13 Dec). v6 laminated-flat option also on file.\nFriends can drive you and the kit there for under £1,000 (your message, 3 Dec).",
+          "tasks": [],
+          "links": [
+            {
+              "label": "Davos fold-out set (slideshow)",
+              "path": "https://claude.ai/code/artifact/79c8d94a-eda4-429b-850b-57bbbe584848"
+            },
+            {
+              "label": "Davos set: what it costs to build",
+              "path": "https://docs.google.com/presentation/d/1fI4tXFy_VVGr0hIdICo4dw7GhBFWo06l1kDmcbE69ho/edit"
+            },
+            {
+              "label": "Cheapest way to build it (rev 7)",
+              "path": "https://docs.google.com/presentation/d/1aSXhzh-OewXQyugvEZuT2XaRJO-AfbYygfhSwx7DcPI/edit"
+            }
+          ],
+          "visuals": [
+            {
+              "src": "media/davos-foldout-iso.png",
+              "caption": ""
+            }
+          ],
+          "folders": [
+            {
+              "id": "fin-test",
+              "name": "Fin test",
+              "status": "doing",
+              "notes": "Plan for Monday 14 Dec: print the v5 print-in-place clip plates (2 A1 mini plates, about 6 h 18 min, 173 g), cut A_06 from 9 mm ply, put an M8 bolt in each lock sleeve on A_06, A_03 and A_07. Result: not recorded yet.",
+              "tasks": [
+                {
+                  "text": "Tell BOSS how the fin test went",
+                  "done": false
+                }
+              ],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "materials",
+              "name": "Materials",
+              "status": "todo",
+              "notes": "9 mm ply: B&Q New Malden, 2440 × 1220 at £24.55 with 5 free cuts. Nothing bought. Needs your yes (Feet).",
+              "tasks": [
+                {
+                  "text": "Buy 9 mm ply (your call)",
+                  "done": false
+                }
+              ],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "costs-and-transport",
+              "name": "Costs and transport",
+              "status": "done",
+              "notes": "Build-in-London vs build-in-Davos slides done (3 Dec, several revisions).",
+              "tasks": [],
+              "links": [
+                {
+                  "label": "Costs slides",
+                  "path": "https://docs.google.com/presentation/d/1fI4tXFy_VVGr0hIdICo4dw7GhBFWo06l1kDmcbE69ho/edit"
+                }
+              ],
+              "visuals": []
+            }
+          ]
+        },
+        {
+          "id": "r-d-menu-ceo-deck",
+          "name": "R&D menu + CEO deck",
+          "status": "doing",
+          "notes": "Crunch: due before the new year (right-hand.md, 1 Dec). Exact date: [FILL].\nDirectors pick motion ideas from a menu at set price tiers (internal cost × 3). Price every tier at freelancer rates, or the menu loses money once it works.",
+          "tasks": [
+            {
+              "text": "Make 2 low-tier R&D motion ideas in 3D",
+              "done": false
+            },
+            {
+              "text": "Finish the INFRAS price breakdown (the two tabs disagree on repeat vs work time)",
+              "done": false
+            },
+            {
+              "text": "Fix the CEO deck: split won vs pipeline, fix Shinwon's status, end on the R&D menu with an ask",
+              "done": false
+            }
+          ],
+          "links": [
+            {
+              "label": "INFRAS workload sheet",
+              "path": "https://docs.google.com/spreadsheets/d/1vBYeyywtS2q9M2lVlh27enw4IUnBwhW5Lpn2SIsgehI/edit"
+            }
+          ],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "ai-revolution-cnbc",
+          "name": "AI Revolution (CNBC)",
+          "status": "doing",
+          "notes": "Glass logo with see-through \"AI\" made 11 Dec. CNBC media pack compressed to about 3 MB 11 Dec.\nSection images (tech, medical, manufacturing) found 14 Dec, four rounds. Which ones you picked: not recorded.",
+          "tasks": [],
+          "links": [],
+          "visuals": [
+            {
+              "src": "media/ai-revolution-contact-sheet.jpg",
+              "caption": ""
+            }
+          ],
+          "folders": []
+        },
+        {
+          "id": "cleversoft",
+          "name": "Cleversoft",
+          "status": "doing",
+          "notes": "3D. Two Claude Code prompts are ready for Cinema 4D: a controllable spline effect (7 Dec) and three ways to simulate the concept (9 Dec).\nWhether they've been run: not recorded. Value and deadline: [FILL].",
+          "tasks": [],
+          "links": [
+            {
+              "label": "Cleversoft prompts",
+              "path": "H:\\My Drive\\AI\\cleversoft"
+            }
+          ],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "volvo",
+          "name": "Volvo",
+          "status": "todo",
+          "notes": "Concept (3 Dec): the comfort of riding in a car as a child, shown as colourful lines moving alongside the car outside the window. Amber curves motion test made 3 Dec. Tech found a free XC90 base model.\nValue, status and deadline: [FILL].",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "robot-clothing-clo-animatic",
+          "name": "Robot clothing / CLO animatic",
+          "status": "todo",
+          "notes": "Animatic put into a cleaned CLO 3D interface, plus robot-blueprint clothing layers (7 Dec).\nWhich client this is for isn't recorded. [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [
+            {
+              "src": "media/clo-animatic-still.png",
+              "caption": ""
+            }
+          ],
+          "folders": []
+        },
+        {
+          "id": "htec",
+          "name": "HTEC",
+          "status": "todo",
+          "notes": "Signed, £5,500 upsell (CEO deck). Layer R&D pitches exist in Drive. Start and deadline: [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "gpca",
+          "name": "GPCA",
+          "status": "doing",
+          "notes": "In production, £11,000 upsell (CEO deck). The biggest job on the books. Deadline: [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "diraq",
+          "name": "DIRAQ",
+          "status": "doing",
+          "notes": "In production, £2,700 (CEO deck). Deadline: [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "pitches",
+          "name": "Pitches",
+          "status": "doing",
+          "notes": "From the CEO deck.",
           "tasks": [],
           "links": [],
           "visuals": [],
           "folders": [
-            { "id": "thread", "name": "Thread", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
-            { "id": "visuals", "name": "Visuals", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] },
-            { "id": "nametags", "name": "Nametags", "status": "todo", "notes": "", "tasks": [], "links": [], "visuals": [] }
+            {
+              "id": "shinwon",
+              "name": "Shinwon",
+              "status": "todo",
+              "notes": "£3,000. The deck calls it both 'pitching' and 'in production'. Which? [FILL]",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "quinyx",
+              "name": "Quinyx",
+              "status": "todo",
+              "notes": "£2,000, pitching.",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "jm-smucker",
+              "name": "JM Smucker",
+              "status": "todo",
+              "notes": "£3,000, pitching.",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            }
           ]
+        },
+        {
+          "id": "leatherman",
+          "name": "Leatherman",
+          "status": "todo",
+          "notes": "3D. A folder exists; nothing else is recorded. [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "motion-department-brand",
+          "name": "Motion department brand",
+          "status": "doing",
+          "notes": "Brand voice skill (\"annotated precision\"), the 3-slide \"How your film gets made\" process deck, and the Motion department poster are done (2–3 Dec).\nFace and Motion wordmark animation and intro blocking GIFs made 7 Dec.",
+          "tasks": [],
+          "links": [
+            {
+              "label": "How your film gets made (Slides)",
+              "path": "https://docs.google.com/presentation/d/1V5Qd4p_PW0lHAv5c7B3VU8Gub838PpzGy6b_JMOUVG0/edit"
+            },
+            {
+              "label": "Why motion + process deck",
+              "path": "https://docs.google.com/presentation/d/1CCOoBuW1PZUm5cOSjlCAZvuRE-zhzGwds8Yhlm7sBKY/edit"
+            }
+          ],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "light-music-video-friend",
+          "name": "Light music video (friend)",
+          "status": "todo",
+          "notes": "Handed from Heart to Right Hand on 1 Dec: deliver cleanly, no extra ambition. £125 to you (£250 split). No due date, which is likely why it drifts.",
+          "tasks": [
+            {
+              "text": "Agree a fixed, minimal scope with your friend",
+              "done": false
+            },
+            {
+              "text": "Set a due date",
+              "done": false
+            }
+          ],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "loose-ends",
+          "name": "Loose ends",
+          "status": "todo",
+          "notes": "Small asks that are stuck waiting on one answer from you.",
+          "tasks": [
+            {
+              "text": "Industry 5.0: which file has the opacity pop behind '5.0' at 09:07? (asked 11 Dec; it isn't the MIG sting)",
+              "done": false
+            }
+          ],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        }
+      ]
+    },
+    {
+      "id": "creative",
+      "name": "Creative",
+      "projects": [
+        {
+          "id": "spatial-design-push",
+          "name": "Spatial design push",
+          "status": "doing",
+          "notes": "The direction everything serves: stages and shop design. 3D is the base. Depends on Feet (money in order).\nInspiration today: Es Devlin, Kanye West's stages, fashion runways. You said that's too narrow.\nTimeline: [FILL]",
+          "tasks": [
+            {
+              "text": "Set a timeline for the move into spatial design",
+              "done": false
+            }
+          ],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "nike-shoe-tongue-leather-deboss",
+          "name": "Nike shoe tongue: leather deboss",
+          "status": "doing",
+          "notes": "For someone else. Energy: steady / lit (1 Dec). Manufacturing and product design. Deadline: [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "animatic-2d-3d-multimedia-video",
+          "name": "Animatic: 2D/3D multimedia video",
+          "status": "doing",
+          "notes": "For someone else. Energy: steady / lit (1 Dec). Deadline: [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "light-projector-for-light-graffiti",
+          "name": "Light projector for light graffiti",
+          "status": "doing",
+          "notes": "Personal, lit (1 Dec). Links to spatial design. It may overlap with the Light build under Tech; same thing or separate? [FILL]",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "gig-panorama",
+          "name": "Gig panorama",
+          "status": "done",
+          "notes": "Ten gig photos stitched into one panorama (15 Dec).",
+          "tasks": [],
+          "links": [],
+          "visuals": [
+            {
+              "src": "media/gig-panorama.jpg",
+              "caption": ""
+            }
+          ],
+          "folders": []
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "projects": [
+        {
+          "id": "light-screen-device",
+          "name": "Light + Screen device",
+          "status": "todo",
+          "notes": "A portable animation station. Light: A5 light box with a HUB75 P2 64×64 LED panel (£44.77) under the paper, colour and shapes to speed up blocking. Screen: e-ink ESP32 \"brain\" that docks onto Light by a magnetic // connector.\nPhase: concept. Nothing bought. Proof of concept about £107.\nThree of its threads (Screen, connection system, software) are waiting on answers from you since 8 Dec.",
+          "tasks": [],
+          "links": [
+            {
+              "label": "Next-steps deck",
+              "path": "https://claude.ai/artifact/4ed2Gr3RyZhSsQ9E3EQbLQ"
+            },
+            {
+              "label": "TECH // Build tracker (Sheet)",
+              "path": "https://docs.google.com/spreadsheets/d/1P1LMBa-l0-00bQ9Wdb61xV-wMNPnguecLFXP_Cauk0k/edit"
+            }
+          ],
+          "visuals": [
+            {
+              "src": "media/light-frame-preview.png",
+              "caption": ""
+            },
+            {
+              "src": "media/screen-ui-dial.png",
+              "caption": ""
+            }
+          ],
+          "folders": [
+            {
+              "id": "light-panel",
+              "name": "Light (panel)",
+              "status": "todo",
+              "notes": "v3, 8 Dec: HUB75 P2 64×64 with its own ESP32-S3; works alone as a white light box. Lit area is 128 mm square, not full A5.",
+              "tasks": [],
+              "links": [],
+              "visuals": [
+                {
+                  "src": "media/light-frame-preview.png",
+                  "caption": ""
+                }
+              ]
+            },
+            {
+              "id": "screen-e-ink-brain",
+              "name": "Screen (e-ink brain)",
+              "status": "todo",
+              "notes": "Sends commands to Light over I²C. Waiting on your answers since 8 Dec.",
+              "tasks": [],
+              "links": [],
+              "visuals": [
+                {
+                  "src": "media/screen-ui-dial.png",
+                  "caption": ""
+                }
+              ]
+            },
+            {
+              "id": "connection",
+              "name": "Connection //",
+              "status": "todo",
+              "notes": "Magnetic 5-pin corner dock. Waiting on your answers since 8 Dec.",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "software",
+              "name": "Software",
+              "status": "todo",
+              "notes": "Node-map mock done. Waiting on your answers since 8 Dec.",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "overhead-camera-mount",
+              "name": "Overhead camera mount",
+              "status": "todo",
+              "notes": "iPhone mount designed 8 Dec.",
+              "tasks": [],
+              "links": [],
+              "visuals": []
+            },
+            {
+              "id": "shopping-list",
+              "name": "Shopping list",
+              "status": "todo",
+              "notes": "About £107 for the whole proof of concept, about £71 for the first light test. Prices checked 8 Dec. Nothing bought; needs your yes.",
+              "tasks": [
+                {
+                  "text": "Decide whether to buy the first-test basket",
+                  "done": false
+                }
+              ],
+              "links": [],
+              "visuals": []
+            }
+          ]
+        },
+        {
+          "id": "soldr-pro-workshop",
+          "name": "SOLDR Pro (workshop)",
+          "status": "todo",
+          "notes": "Tech's call (13 Dec): buy the Original Edition, about £160 incl. duties. It would be the base of a portable animation station and your real soldering station. Nothing bought.",
+          "tasks": [
+            {
+              "text": "Decide: buy SOLDR Original (~£160)? Run it past Feet first",
+              "done": false
+            }
+          ],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "body-network-vitruvian",
+          "name": "Body network (Vitruvian)",
+          "status": "doing",
+          "notes": "Render BOSS and the body as an Obsidian-like point cloud shaped like the Vitruvian Man. Research and concepts v1/v2 done (2 Dec).",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "claude-in-your-apps",
+          "name": "Claude in your apps",
+          "status": "doing",
+          "notes": "Cinema 4D link working (pinged 4 Dec). DaVinci Resolve connected 9 Dec. After Effects skill researched, not yet connected.",
+          "tasks": [],
+          "links": [],
+          "visuals": [],
+          "folders": []
+        },
+        {
+          "id": "taskboard",
+          "name": "TaskBoard",
+          "status": "done",
+          "notes": "This app. Built 15 Dec.",
+          "tasks": [],
+          "links": [
+            {
+              "label": "TaskBoard folder",
+              "path": "H:\\My Drive\\AI\\TaskBoard"
+            }
+          ],
+          "visuals": [],
+          "folders": []
         }
       ]
     }
-  ]
+  ],
+  "updated": "2026-12-15T12:00:00.000Z"
 }

@@ -272,7 +272,8 @@ function renderHome() {
       grid.append(h('button', { class: 'card', onclick: () => go(p.id) },
         img ? h('div', { class: 'thumb', style: `background-image:url("${srcOf(img).replace(/"/g, '%22')}")` }) : null,
         h('div', { style: 'display:flex;gap:10px;align-items:center' }, h('span', { class: `dot ${p.status}` }), h('span', { class: 'name' }, p.name)),
-        h('div', { class: 'meta' }, `${p.folders.length} folder${p.folders.length === 1 ? '' : 's'}` + (c.total ? ` · ${c.done}/${c.total} tasks` : '')),
+        h('div', { class: 'meta' }, [p.folders.length ? `${p.folders.length} folder${p.folders.length === 1 ? '' : 's'}` : '',
+          c.total ? `${c.done}/${c.total} tasks` : ''].filter(Boolean).join(' · ') || (p.notes ? p.notes.split('\n')[0].slice(0, 70) : '')),
         h('div', { class: 'bar' }, h('i', { style: `width:${c.total ? 100 * c.done / c.total : 0}%` }))));
     }
     grid.append(h('button', { class: 'card add', onclick: () => {
