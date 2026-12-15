@@ -7,6 +7,7 @@ $Url  = "http://localhost:$Port/"
 $DataFile = Join-Path $Root 'tasks.json'
 $MdFile   = Join-Path $Root 'TASKS.md'
 $MediaDir = Join-Path $Root 'media'
+$SyncFile = Join-Path $Root 'sync.json'   # optional: where to mirror a phone copy (see CLAUDE.md)
 $Utf8 = New-Object System.Text.UTF8Encoding $false
 
 function Open-App {
@@ -117,6 +118,20 @@ while ($listener.IsListening) {
       if (-not $body.TrimStart().StartsWith('{')) { SendText $ctx 400 'not json'; continue }
       if (Test-Path $DataFile) { Copy-Item $DataFile (Join-Path $Root 'tasks.backup.json') -Force }
       [IO.File]::WriteAllText($DataFile, $body, $Utf8)
+      SendText $ctx 200 'ok'
+    }
+    elseif ($method -eq 'GET' -and $path -eq '/api/sync') {
+      if (Test-Path $SyncFile) { SendText $ctx 200 ([IO.File]::ReadAllText($SyncFile, $Utf8)) 'application/json; charset=utf-8' }
+      else { SendText $ctx 200 '{}' 'application/json; charset=utf-8' }
+    }
+    elseif ($method -eq 'POST' -and $path -eq '/api/mirror') {
+      # Writes the phone copy (prepared by the app) to the one file named in sync.json, nowhere else.
+      if (-not (Test-Path $SyncFile)) { SendText $ctx 404 'sync off'; continue }
+      $target = (ConvertFrom-Json ([IO.File]::ReadAllText($SyncFile, $Utf8))).file
+      if (-not $target -or -not [IO.Path]::IsPathRooted($target)) { SendText $ctx 400 'no file in sync.json'; continue }
+      $dir = Split-Path $target -Parent
+      if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+      [IO.File]::WriteAllText($target, (ReadBody $req), $Utf8)
       SendText $ctx 200 'ok'
     }
     elseif ($method -eq 'POST' -and $path -eq '/api/markdown') {

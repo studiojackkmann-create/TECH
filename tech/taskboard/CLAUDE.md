@@ -59,4 +59,14 @@ Rules when editing by hand or as Claude:
 | `index.html` | The app (one file, no dependencies) |
 | `tasks.json` | The data |
 | `TASKS.md` | Generated readable copy |
+| `sync.json` | Phone sync: the file the app mirrors the board to (hex-encoded JSON), and any area ids to skip |
+| `phone/` | The phone page (published as a claude.ai artifact). It reads the mirror through JA's Google Drive connector. |
+
+## Phone view
+
+On every save (and on start), the app writes a copy of the board to the file named in `sync.json`
+(`G:\\My Drive\\TaskBoard\\TaskBoard-phone.txt`, JA's Acumen My Drive). Google Drive for desktop uploads it, and the
+TaskBoard artifact (https://claude.ai/artifact/2kjncsNMAkReCpUxw1saMJ) reads it every minute. JA chose on 15 Dec to sync
+everything, Personal included. Delete `sync.json` to stop syncing. The phone page is read-only. If you edit
+`tasks.json` directly, the phone copy updates the next time the app window is focused or saves.
 | `media/` | Images and videos dropped into the app |

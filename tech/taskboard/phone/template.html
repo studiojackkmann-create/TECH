@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskBoard</title>
+<meta name="claude:search" content="A phone view of a personal task board: work, creative and build projects, each with sub-folders, statuses, tasks, notes and links. Tap a project to see its folders and what is done or in progress. Dark, minimal list layout with orange and green status dots, like a kanban or project tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f1,#0e0e0f);--panel:light-dark(#fff,#18181a);--line:light-dark(#e2e0dc,#2a2a2d);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6d6b67,#8c8c92);--acc:#ff5a1f;--done:light-dark(#1f9d57,#5fd38d);--todo:light-dark(#b9b6b0,#55555b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em}
+.sync{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin:6px 0 22px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--todo);flex:none}
+.sync.live i{background:var(--done)}.sync.warn i{background:var(--acc)}
+.now{background:var(--acc);color:#fff;border-radius:14px;padding:16px;margin-bottom:26px}
+.now h2{font-size:15px;font-weight:600;margin-bottom:8px;opacity:.9}
+.now a{display:flex;justify-content:space-between;gap:10px;color:#fff;text-decoration:none;padding:9px 0;border-top:1px solid #ffffff38;font-weight:500}
+.now a:first-of-type{border-top:0}
+.now a span{opacity:.8;font-weight:400;font-size:14px;text-align:end}
+.area{margin-bottom:26px}
+.area h2{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px 2px}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:6px;color:inherit;text-decoration:none;min-height:52px}
+.row b{font-weight:600;font-family:"Inter Tight",Inter,sans-serif;font-size:17px}
+.row small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--todo)}
+.dot.doing{background:var(--acc)}.dot.done{background:var(--done)}
+.bar{grid-column:2/4;height:3px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--done)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-size:15px;min-height:44px}
+.ph{display:flex;gap:12px;align-items:center;margin:4px 0 6px}.ph .dot{width:12px;height:12px}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-bottom:18px}
+.pill.doing{border-color:var(--acc);color:var(--acc)}.pill.done{border-color:var(--done);color:var(--done)}
+.notes{white-space:pre-wrap;color:var(--ink);font-size:15px;margin:0 0 14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{list-style:none;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 14px;cursor:pointer;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:600;font-family:"Inter Tight",Inter,sans-serif;font-size:17px}
+summary em{font-style:normal;color:var(--mute);font-size:13px}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:12px 14px 14px}
+h3{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+.body h3:first-child{margin-top:0}
+ul{list-style:none;margin:0;padding:0}
+.tasks li{display:flex;gap:10px;padding:5px 0;font-size:15px}
+.tasks li:before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border:1.5px solid var(--mute);border-radius:4px}
+.tasks li.x{color:var(--mute);text-decoration:line-through}
+.tasks li.x:before{background:var(--done);border-color:var(--done)}
+.links li{padding:4px 0;font-size:15px;overflow-wrap:anywhere}
+.links a{color:var(--acc)}
+.links span{color:var(--mute);font-size:13px;display:block}
+.empty{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main id="app"><h1>TaskBoard</h1><p class="sync"><i></i><span>Loading…</span></p></main>
+<script id="snap" type="application/json">__SNAP__</script>
+<script>
+{
+const SRV = 'Google Drive', FILE = 'TaskBoard-phone.txt';
+let data = JSON.parse(document.getElementById('snap').textContent);
+let sync = { cls: '', text: '' };
+const fmt = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+sync.text = `Snapshot from ${fmt(data.updated)}. Live sync isn't on yet.`;
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v != null && v !== false) el.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false && c !== '') el.append(c.nodeType ? c : String(c));
+  return el;
+}
+const counts = n => { const all = [...(n.tasks || []), ...(n.folders || []).flatMap(f => f.tasks || [])]; return { d: all.filter(t => t.done).length, t: all.length }; };
+const label = { todo: 'To do', doing: 'Doing', done: 'Done' };
+const syncLine = () => h('p', { class: `sync ${sync.cls}` }, h('i'), h('span', {}, sync.text));
+
+function tasksEl(list) { return h('ul', { class: 'tasks' }, list.map(t => h('li', { class: t.done ? 'x' : '' }, t.text))); }
+function linksEl(list) {
+  return h('ul', { class: 'links' }, list.map(l => {
+    const name = l.label || l.path.split(/[\\/]/).filter(Boolean).pop();
+    return /^https:\/\//i.test(l.path) ? h('li', {}, h('a', { href: l.path, target: '_blank', rel: 'noopener' }, name))
+      : h('li', {}, name, h('span', {}, `On the PC: ${l.path}`));
+  }));
+}
+function nodeBody(n) {
+  const b = [];
+  if (n.tasks?.length) b.push(h('h3', {}, 'Tasks'), tasksEl(n.tasks));
+  if (n.notes) b.push(h('h3', {}, 'Notes'), h('p', { class: 'notes' }, n.notes));
+  if (n.links?.length) b.push(h('h3', {}, 'Links'), linksEl(n.links));
+  return b.length ? b : [h('p', { class: 'empty' }, 'Nothing written here yet.')];
+}
+
+function home() {
+  const doing = [];
+  for (const a of data.areas) for (const p of a.projects) {
+    if (p.status === 'doing' && !p.folders.some(f => f.status === 'doing')) doing.push([p, '']);
+    for (const f of p.folders) if (f.status === 'doing') doing.push([p, f.name]);
+  }
+  return [h('h1', {}, 'TaskBoard'), syncLine(),
+    doing.length ? h('section', { class: 'now' }, h('h2', {}, `Being done now: ${doing.length}`),
+      doing.map(([p, f]) => h('a', { href: '#' + p.id }, p.name, h('span', {}, f)))) : null,
+    data.areas.map(a => h('section', { class: 'area' }, h('h2', {}, `${a.name.toUpperCase()} //`),
+      a.projects.map(p => { const c = counts(p);
+        const meta = [p.folders.length ? `${p.folders.length} folder${p.folders.length === 1 ? '' : 's'}` : '', c.t ? `${c.d}/${c.t} tasks` : ''].filter(Boolean).join(' · ');
+        return h('a', { class: 'row', href: '#' + p.id }, h('span', { class: `dot ${p.status}` }),
+          h('div', {}, h('b', {}, p.name), h('small', {}, meta || (p.notes || '').split('\n')[0])), h('em', {}, label[p.status] || ''),
+          c.t ? h('div', { class: 'bar' }, h('i', { style: `width:${100 * c.d / c.t}%` })) : null); })))];
+}
+function project(a, p) {
+  return [h('a', { class: 'back', href: '#' }, '← All projects'),
+    h('div', { class: 'ph' }, h('span', { class: `dot ${p.status}` }), h('h1', {}, p.name)),
+    h('span', { class: `pill ${p.status}` }, `${a.name} · ${label[p.status] || p.status}`),
+    nodeBody(p),
+    p.folders.length ? h('h3', {}, 'Folders') : null,
+    p.folders.map(f => { const c = counts(f);
+      return h('details', {}, h('summary', {}, h('span', { class: `dot ${f.status}` }), h('b', {}, f.name), h('em', {}, c.t ? `${c.d}/${c.t}` : label[f.status] || '')),
+        h('div', { class: 'body' }, nodeBody(f))); }),
+    syncLine()];
+}
+function render() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  let hit = null;
+  for (const a of data.areas) for (const p of a.projects) if (p.id === id) hit = [a, p];
+  const app = document.getElementById('app');
+  app.replaceChildren(...[hit ? project(...hit) : home()].flat(2).filter(Boolean));
+  document.title = hit ? `${hit[1].name} · TaskBoard` : 'TaskBoard';
+}
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+render();
+
+function setSync(cls, text) { sync = { cls, text }; for (const el of document.querySelectorAll('.sync')) el.replaceWith(syncLine()); }
+function decode(text) {
+  const hex = String(text).replace(/[^0-9a-fA-F]/g, '');
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function fail(e) {
+  const c = e && e.code;
+  if (c === 'needs_reauth') setSync('warn', 'Showing the snapshot. Reconnect Google Drive in claude.ai Settings → Connectors for live updates.');
+  else if (c === 'server_not_connected' || c === 'selection_required') setSync('warn', "Showing the snapshot. Google Drive isn't connected: check claude.ai Settings → Connectors.");
+  else if (c === 'not_in_manifest' || c === 'approval_required' || c === 'blocked_by_policy') setSync('warn', 'Showing the snapshot. Live updates need Google Drive allowed for this page.');
+  else setSync('warn', 'Showing the last copy. Live update failed, will try again.');
+}
+(async () => {
+  if (!window.claude) return;
+  const mcp = await claude.use('mcp');
+  if (!mcp) return;
+  let file;
+  try {
+    const r = await mcp.callTool(SRV, 'search_files', { query: `title = '${FILE}' and trashed = false`, excludeContentSnippets: true, orderBy: 'modifiedTime desc', pageSize: 1 });
+    file = r.payload && r.payload.files && r.payload.files[0];
+  } catch (e) { return fail(e); }
+  if (!file) return setSync('', `Snapshot from ${fmt(data.updated)}. Live sync isn't on yet.`);
+  mcp.watchTool(SRV, 'read_file_content', { fileId: file.id }, ev => {
+    if (ev.type === 'error') {
+      if (['needs_reauth', 'server_not_connected', 'blocked_by_policy', 'approval_required', 'not_in_manifest'].includes(ev.error.code)) { data = JSON.parse(document.getElementById('snap').textContent); render(); }
+      return fail(ev.error);
+    }
+    try {
+      const fresh = decode(ev.result.payload.fileContent);
+      if (!Array.isArray(fresh.areas)) throw 0;
+      data = fresh; render();
+      setSync('live', `Live from your PC. Last saved ${fmt(fresh.mirrored || fresh.updated)}.`);
+    } catch (e) { setSync('warn', "Showing the last copy. The sync file couldn't be read."); }
+  }, { refetchInterval: 60000 });
+})();
+}
+</script>
+</body>
+</html>

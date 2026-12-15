@@ -269,9 +269,24 @@ function save() {
     try {
       await fetch('/api/data', { method: 'POST', ...API, body: JSON.stringify(data, null, 2) });
       await fetch('/api/markdown', { method: 'POST', ...API, body: toMarkdown() });
+      mirror();
       dirty = false; document.getElementById('saved').textContent = 'saved';
     } catch (e) { document.getElementById('saved').textContent = 'NOT saved: is the server window open?'; }
   }, 350);
+}
+// Phone copy: if sync.json is set up, write a copy of the board (minus any skipped areas) to a synced
+// Google Drive file that the phone page reads. Hex-encoded so Drive's text reader can't alter it.
+let syncCfg = null;
+async function mirror() {
+  try {
+    if (syncCfg === null) syncCfg = await (await fetch('/api/sync', { cache: 'no-store' })).json();
+    if (!syncCfg.file) return;
+    const skip = syncCfg.skipAreas || [];
+    const copy = { ...data, mirrored: new Date().toISOString(), areas: data.areas.filter(a => !skip.includes(a.id)) };
+    const bytes = new TextEncoder().encode(JSON.stringify(copy));
+    let hex = ''; for (const b of bytes) hex += b.toString(16).padStart(2, '0');
+    await fetch('/api/mirror', { method: 'POST', ...API, body: hex });
+  } catch (e) {}
 }
 function toMarkdown() {
   const L = ['# TaskBoard', '', '_Generated from tasks.json by the app. Edit tasks.json (or the app), not this file._', ''];
@@ -312,7 +327,7 @@ document.addEventListener('keydown', e => {
 // Pick up edits Claude Code (or anything else) made to tasks.json while the window was in the background.
 window.addEventListener('focus', async () => {
   if (dirty || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  const before = JSON.stringify(data); await load(); if (JSON.stringify(data) !== before) render();
+  const before = JSON.stringify(data); await load(); if (JSON.stringify(data) !== before) { render(); mirror(); }
 });
 
 /* ---------- render ---------- */
@@ -498,7 +513,7 @@ function lightbox(src) {
 
 /* ---------- start ---------- */
 readHash();
-load().then(render).catch(() => {
+load().then(() => { render(); mirror(); }).catch(() => {
   document.getElementById('main').replaceChildren(h('div', { class: 'scroll' },
     'Could not reach the TaskBoard server. Start it by double-clicking TaskBoard.bat.'));
 });
